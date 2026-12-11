@@ -1,0 +1,102 @@
+/* Bootstrap owns components and layout; these rules only tune the dashboard. */
+[data-bs-theme="dark"] {
+  /* Dark canvas, charcoal panels and lighter headers define distinct layers. */
+  --dashboard-page: #0c0e11;
+  --dashboard-surface: #181b20;
+  --dashboard-inset: #101216;
+  --dashboard-raised: #20242a;
+  --dashboard-surface-alt: #1e2228;
+  --dashboard-header: #292d34;
+  --dashboard-hover: #323740;
+  --dashboard-border: #3b414a;
+  --bs-body-bg: var(--dashboard-surface);
+  --bs-body-bg-rgb: 24, 27, 32;
+  --bs-body-color: #d5d5d5;
+  --bs-body-color-rgb: 213, 213, 213;
+  --bs-secondary-color: #aab5c4;
+  --bs-secondary-color-rgb: 170, 181, 196;
+  --bs-secondary-bg: var(--dashboard-raised);
+  --bs-secondary-bg-rgb: 32, 36, 42;
+  --bs-tertiary-bg: var(--dashboard-header);
+  --bs-tertiary-bg-rgb: 41, 45, 52;
+  --bs-border-color: var(--dashboard-border);
+  --bs-border-color-translucent: var(--dashboard-border);
+  --bs-link-color: #d5d5d5;
+  --bs-link-color-rgb: 213, 213, 213;
+  --bs-link-hover-color: #fff;
+  --bs-link-hover-color-rgb: 255, 255, 255;
+  --bs-success-rgb: 34, 197, 94;
+  --bs-warning-rgb: 234, 179, 8;
+  --bs-danger-rgb: 239, 68, 68;
+  --bs-success-text-emphasis: #22c55e;
+  --bs-warning-text-emphasis: #eab308;
+  --bs-danger-text-emphasis: #ef4444;
+  --bs-success-bg-subtle: #092414;
+  --bs-warning-bg-subtle: #2b2105;
+  --bs-danger-bg-subtle: #2e0f0f;
+  --bs-font-sans-serif: "Red Hat Text", "Inter", "Segoe UI", system-ui, sans-serif;
+}
+body { background: var(--dashboard-page); }
+.form-control, .form-select { background-color: var(--dashboard-inset); }
+.form-control:focus, .form-select:focus { background-color: var(--dashboard-inset); }
+.form-control:disabled, .form-select:disabled { background-color: var(--dashboard-header); }
+.table { --bs-table-striped-bg: rgba(255, 255, 255, .025); --bs-table-hover-bg: rgba(255, 255, 255, .045); }
+.progress { --bs-progress-bg: var(--dashboard-hover); }
+.nav-tabs { --bs-nav-tabs-link-active-color: #fff; }
+.form-control:focus, .form-select:focus { border-color: #94a3b8; box-shadow: 0 0 0 .2rem rgba(148, 163, 184, .2); }
+main { max-width: 1680px; }
+.page-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem 2rem; margin-bottom: 1.5rem; padding: 1.25rem 1.5rem; background: #101114; border-left: 3px solid #ee0000; border-bottom: 1px solid var(--dashboard-border); }
+.page-header-copy { flex: 1 1 28rem; min-width: 0; }
+.page-header h1 { margin: 0; color: #f2f3f5; font-size: 1.65rem; font-weight: 600; line-height: 1.25; letter-spacing: -.025em; }
+.page-header-description { max-width: 80ch; margin: .5rem 0 0; color: var(--bs-secondary-color); font-size: .875rem; line-height: 1.6; }
+.page-header-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; flex-shrink: 0; }
+.page-header .preview-badge { background: var(--dashboard-raised); color: var(--bs-secondary-color); border-color: var(--dashboard-border); }
+@media (max-width: 575px) {
+  .page-header { padding: 1rem; gap: 1rem; }
+  .page-header h1 { font-size: 1.4rem; }
+}
+.card { --bs-card-border-color: var(--bs-border-color); }
+summary { cursor: pointer; }
+summary:focus-visible { outline: 3px solid var(--bs-secondary-color); outline-offset: 2px; }
+:is(a, button, summary, [tabindex]):focus-visible { outline: 3px solid #a8c7fa; outline-offset: 3px; }
+.btn-outline-secondary {
+  --bs-btn-color: #b3bdcc;
+  --bs-btn-border-color: #657184;
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--dashboard-hover);
+  --bs-btn-hover-border-color: #94a3b8;
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: var(--dashboard-hover);
+  --bs-btn-active-border-color: #94a3b8;
+}
+
+/* Shared Bootstrap navigation, with a compact rail when collapsed. */
+.dashboard-shell { --sidebar-width: 216px; display: grid; grid-template-columns: var(--sidebar-width) minmax(0, 1fr); min-height: 100vh; }
+.dashboard-shell > main { min-width: 0; max-width: none; margin: 0; }
+.dashboard-shell > .visually-hidden-focusable:focus { position: fixed; top: .5rem; left: .5rem; z-index: 20; padding: .75rem; background: #fff; color: #111; }
+.app-sidebar { position: sticky; top: 0; align-self: start; display: flex; flex-direction: column; height: 100vh; height: 100dvh; min-height: 240px; width: var(--sidebar-width); background: #101114; border-right: 1px solid #34373d; z-index: 10; }
+.sidebar-brand { display: flex; align-items: center; gap: .5rem; min-height: 104px; padding: 1rem; color: #fff; text-decoration: none; border-bottom: 1px solid #292d33; }
+.sidebar-brand img { flex-shrink: 0; object-fit: contain; }
+.sidebar-brand strong { display: block; font-size: 1.35rem; line-height: 1.3; letter-spacing: -.025em; }
+.sidebar-product { display: block; margin-top: .2rem; color: #aab5c4; font-size: .75rem; line-height: 1.4; }
+.sidebar-nav { gap: .35rem; padding: 1.25rem .65rem; }
+.sidebar-nav .nav-link { display: flex; align-items: center; gap: .75rem; min-height: 44px; padding: .65rem .75rem; border-left: 3px solid transparent; border-radius: .25rem; color: #b7c0cc; font-size: .875rem; white-space: nowrap; }
+.sidebar-nav .nav-link:hover { background: #24272d; color: #fff; }
+.sidebar-nav .nav-link[aria-current="page"] { border-left-color: #ee0000; background: #2b2023; color: #fff; font-weight: 600; }
+.sidebar-icon { flex-shrink: 0; width: 20px; height: 20px; }
+.sidebar-toggle { display: flex; align-items: center; gap: .75rem; min-height: 44px; margin: auto .65rem 1rem; padding: .65rem .75rem; color: #b7c0cc; font-size: .8rem; white-space: nowrap; }
+.sidebar-toggle:hover { background: #24272d; color: #fff; }
+.sidebar-toggle[hidden] { display: none; }
+.sidebar-collapsed .dashboard-shell { --sidebar-width: 68px; }
+.sidebar-collapsed .sidebar-label { display: none; }
+.sidebar-collapsed .sidebar-brand { justify-content: center; padding-inline: 0; }
+.sidebar-collapsed .sidebar-nav { padding-inline: .4rem; }
+.sidebar-collapsed .sidebar-nav .nav-link { justify-content: center; padding-inline: .5rem; }
+.sidebar-collapsed .sidebar-toggle { justify-content: center; margin-inline: .4rem; padding-inline: .5rem; }
+.sidebar-collapsed .sidebar-toggle svg { transform: rotate(180deg); }
+@media (max-width: 767px) {
+  .dashboard-shell { grid-template-columns: 68px minmax(0, 1fr); }
+  .app-sidebar { grid-column: 1; grid-row: 1; }
+  .dashboard-shell > main { grid-column: 2; grid-row: 1; }
+  html:not(.sidebar-collapsed) .app-sidebar { box-shadow: 12px 0 24px #0006; }
+}

@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpenShift Operator Health</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;600;700&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="dashboard.css?v=1">
+  <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+  <script src="navigation-state.js?v=1"></script>
+  <script src="navigation.js?v=1" defer></script>
+  <link rel="stylesheet" href="overview.css?v=1">
+</head>
+<body class="dashboard-shell">
+  <a class="visually-hidden-focusable" href="#main">Skip to content</a>
+  <aside class="app-sidebar" aria-label="Dashboard sidebar">
+    <a class="sidebar-brand" href="index.html" aria-label="Red Hat OpenShift Operator Health" title="Red Hat OpenShift Operator Health">
+      <img src="assets/redhat-icon.png" width="44" height="44" alt="">
+      <span class="sidebar-label"><strong>Red Hat</strong><span class="sidebar-product">Operator Health</span></span>
+    </a>
+    <nav id="main-navigation" class="nav flex-column sidebar-nav" aria-label="Main navigation">
+      <a class="nav-link" href="index.html" title="Image health" aria-label="Image health" aria-current="page">
+        <svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>
+        <span class="sidebar-label">Image health</span>
+      </a>
+    </nav>
+    <button id="sidebar-toggle" class="btn sidebar-toggle" type="button" aria-controls="main-navigation" aria-expanded="true" aria-label="Collapse navigation" title="Collapse navigation" hidden>
+      <svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg>
+      <span class="sidebar-label">Collapse navigation</span>
+    </button>
+  </aside>
+
+  <main id="main" class="container-fluid px-lg-4 py-4">
+    <header class="page-header">
+      <div class="page-header-copy">
+        <h1>Image health</h1>
+        <p class="page-header-description">Production catalog images and upcoming CHI grade changes for every watched operator.</p>
+      </div>
+      <div class="page-header-actions">
+        <button id="refresh" type="button" class="btn btn-outline-secondary btn-sm">Refresh</button>
+      </div>
+    </header>
+
+    <div id="notice" role="status" aria-live="polite" class="alert alert-secondary border" hidden>
+      <span id="notice-message"></span>
+      <button id="notice-close" type="button" class="btn-close" aria-label="Dismiss notification" hidden></button>
+    </div>
+    <noscript><p class="alert alert-warning">JavaScript is required to display image health.</p></noscript>
+
+    <div id="dashboard" hidden>
+      <nav class="nav nav-tabs mb-4" id="release-tabs" aria-label="Release support type">
+        <a class="nav-link active" data-scope="all" href="?scope=all" aria-current="page">All releases</a>
+        <a class="nav-link" data-scope="eus" href="?scope=eus">EUS</a>
+        <a class="nav-link" data-scope="non-eus" href="?scope=non-eus">Non-EUS</a>
+      </nav>
+
+      <section aria-label="Production KPI" class="card mb-4">
+        <div class="card-body">
+          <div class="row g-4 align-items-center">
+            <div class="col-12 col-lg-6">
+              <div class="text-body-secondary small mb-1">Production images in A or B</div>
+              <div class="d-flex align-items-baseline gap-3">
+                <strong class="display-6 fw-semibold" id="kpi-percent">—</strong>
+                <span id="kpi-state" class="badge text-secondary-emphasis bg-secondary-subtle">No images</span>
+              </div>
+              <p class="small text-body-secondary mb-2" id="kpi-count"></p>
+              <div class="progress" role="progressbar" aria-label="Production images in A or B" aria-valuemin="0" aria-valuemax="100" id="kpi-progress" aria-valuenow="0">
+                <div class="progress-bar bg-warning" id="kpi-bar" style="width: 0%"></div>
+              </div>
+            </div>
+            <div class="col-4 col-lg-2"><div class="text-body-secondary small">At grade A</div><strong class="fs-3 fw-semibold" id="count-a">0</strong></div>
+            <div class="col-4 col-lg-2"><div class="text-body-secondary small">At grade B</div><strong class="fs-3 fw-semibold" id="count-b">0</strong></div>
+            <div class="col-4 col-lg-2"><div class="text-body-secondary small">At grade C or worse</div><strong class="fs-3 fw-semibold" id="count-degraded">0</strong></div>
+          </div>
+          <p id="coverage" class="small text-body-secondary mt-3 mb-0"></p>
+        </div>
+      </section>
+
+      <section id="health-summary" class="mb-4" aria-labelledby="attention-heading">
+        <div class="d-flex flex-wrap justify-content-between align-items-baseline gap-2 mb-3">
+          <h2 class="h5 mb-0" id="attention-heading">Upcoming deadlines</h2>
+          <span id="health-summary-scope" class="small text-body-secondary">All releases</span>
+        </div>
+        <div class="row g-3">
+          <div class="col-12 col-lg-6">
+            <article class="card h-100" aria-labelledby="drop-summary-heading">
+              <div class="card-body">
+                <div class="d-flex flex-wrap justify-content-between align-items-baseline gap-2 mb-4">
+                  <h3 class="h6 mb-0" id="drop-summary-heading">Next grade drop</h3>
+                  <span id="drop-summary-total" class="small text-body-secondary"></span>
+                </div>
+                <div id="drop-summary-bars" class="health-summary-bars"></div>
+                <p id="drop-summary-note" class="health-summary-note small text-body-secondary mb-0"></p>
+              </div>
+            </article>
+          </div>
+          <div class="col-12 col-lg-6">
+            <article class="card h-100" aria-labelledby="chi-summary-heading">
+              <div class="card-body">
+                <div class="d-flex flex-wrap justify-content-between align-items-baseline gap-2 mb-4">
+                  <h3 class="h6 mb-0" id="chi-summary-heading">Grade B → C forecast</h3>
+                  <span id="chi-summary-total" class="small text-body-secondary"></span>
+                </div>
+                <div id="chi-summary-bars" class="health-summary-bars"></div>
+                <p id="chi-summary-note" class="health-summary-note small text-body-secondary mb-0"></p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="mb-4" aria-labelledby="images-heading">
+        <div class="d-flex flex-wrap justify-content-between align-items-baseline gap-2 mb-3">
+          <h2 class="h5 mb-0" id="images-heading">Production images</h2>
+          <div class="d-flex align-items-center gap-3">
+            <span id="result-count" class="small text-body-secondary" aria-live="polite"></span>
+            <button id="reset" class="btn btn-link btn-sm p-0" type="button" hidden>Clear filters</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-body border-bottom">
+            <form id="filters" class="row g-3" role="search">
+              <div class="col-12 col-lg-8">
+                <label class="form-label small" for="search">Search images</label>
+                <input id="search" class="form-control" type="search" placeholder="Component, product, release, or repository" autocomplete="off">
+              </div>
+              <div class="col-12 col-lg-4">
+                <label class="form-label small" for="release">Release version</label>
+                <select id="release" class="form-select"><option value="all">All versions</option></select>
+              </div>
+              <fieldset class="col-12 col-xl-6 filter-options" id="health" aria-describedby="filter-help">
+                <legend class="form-label small">CHI grade</legend>
+                <div class="d-flex flex-wrap gap-2" data-filter="health">
+                  <button type="button" class="btn btn-outline-secondary btn-sm filter-chip" data-value="all" aria-pressed="true">All</button>
+                  <button type="button" class="btn btn-outline-secondary btn-sm filter-chip" data-value="A" aria-pressed="false">A</button>
+                  <button type="button" class="btn btn-outline-secondary btn-sm filter-chip" data-value="B" aria-pressed="false">B</button>
+                  <button type="button" class="btn btn-outline-secondary btn-sm filter-chip" data-value="C" aria-pressed="false">C</button>
+                  <button type="button" class="btn btn-outline-secondary btn-sm filter-chip" data-value="D" aria-pressed="false">D</button>
+                  <button type="button" class="btn btn-outline-secondary btn-sm filter-chip" data-value="E" aria-pressed="false">E</button>
+                  <button type="button" class="btn btn-outline-secondary btn-sm filter-chip" data-value="F" aria-pressed="false">F</button>
+                  <button type="button" class="btn btn-outline-secondary btn-sm filter-chip" data-value="unknown" aria-pressed="false">Unknown</button>
+                </div>
+                <button id="risk" data-risk="soon" type="button" class="btn btn-outline-secondary btn-sm filter-chip mt-2" aria-pressed="false">B → C within 7 days</button>
+                <button id="risk-14" data-risk="14days" type="button" class="btn btn-outline-secondary btn-sm filter-chip mt-2" aria-pressed="false">B → C within 14 days</button>
+              </fieldset>
+              <fieldset class="col-12 col-xl-6 filter-options" id="drop" aria-describedby="filter-help">
+                <legend class="form-label small">Next grade drop</legend>
+                <div class="d-flex flex-wrap gap-2" data-filter="drop">
+                  <button type="button" class="btn btn-outline-secondary btn-sm filter-chip" data-value="all" aria-pressed="true">All</button>
+                  <button type="button" class="btn btn-outline-secondary btn-sm filter-chip" data-value="passed" aria-pressed="false">Drop date passed</button>
+                  <button type="button" class="btn btn-outline-secondary btn-sm filter-chip" data-value="soon" aria-pressed="false">Within 7 days</button>
+                  <button type="button" class="btn btn-outline-secondary btn-sm filter-chip" data-value="later" aria-pressed="false">After 7 days</button>
+                  <button type="button" class="btn btn-outline-secondary btn-sm filter-chip" data-value="unknown" aria-pressed="false">No drop date</button>
+                </div>
+              </fieldset>
+              <p id="filter-help" class="small text-body-secondary mb-0">Select one or more grades or drop windows. Filters combine; the production KPI keeps its release-tab scope.</p>
+            </form>
+          </div>
+          <div class="table-responsive">
+            <table id="image-table" tabindex="-1" class="table table-hover align-middle mb-0 image-table">
+              <caption class="visually-hidden">Production image health. Expand an image to inspect the repository, architectures, and catalog link. Use the column header buttons to sort the image list. Entries without a value remain last.</caption>
+              <thead id="image-columns">
+                <tr>
+                  <th scope="col" aria-sort="none"><button type="button" class="btn btn-link sort-button" data-sort="component">Image / component <span class="sort-indicator" aria-hidden="true">↕</span></button></th>
+                  <th scope="col" aria-sort="none"><button type="button" class="btn btn-link sort-button" data-sort="release">Release <span class="sort-indicator" aria-hidden="true">↕</span></button></th>
+                  <th scope="col" aria-sort="none"><button type="button" class="btn btn-link sort-button" data-sort="chi">CHI <span class="sort-indicator" aria-hidden="true">↕</span></button></th>
+                  <th scope="col" aria-sort="ascending"><button type="button" class="btn btn-link sort-button" data-sort="next">Next degradation <span class="sort-indicator" aria-hidden="true">↑</span></button></th>
+                  <th scope="col">Links</th>
+                </tr>
+              </thead>
+              <tbody id="image-rows"></tbody>
+            </table>
+          </div>
+          <div id="empty" class="p-4 text-center text-body-secondary" hidden>No images match these filters. Adjust your selection or clear the filters.</div>
+          <div id="pagination" class="d-flex flex-wrap align-items-center justify-content-between gap-3 px-3 py-3 border-top">
+            <span id="page-range" class="small text-body-secondary" role="status" aria-live="polite"></span>
+            <nav aria-label="Image table pages" class="d-flex align-items-center gap-2">
+              <button id="page-first" type="button" class="btn btn-outline-secondary btn-sm" aria-label="First page">«</button>
+              <button id="page-prev" type="button" class="btn btn-outline-secondary btn-sm">Previous</button>
+              <span id="page-label" class="small text-body-secondary text-nowrap px-1"></span>
+              <button id="page-next" type="button" class="btn btn-outline-secondary btn-sm">Next</button>
+              <button id="page-last" type="button" class="btn btn-outline-secondary btn-sm" aria-label="Last page">»</button>
+            </nav>
+          </div>
+          <div class="card-footer bg-body small text-body-secondary">Images with the same product, release type, CHI grade, and next drop date share a row. Expand a group to inspect each image. Filters change the image list; the KPI includes every graded image in the selected release tab.</div>
+        </div>
+      </section>
+
+      <details id="grade-policy" class="card mb-3 grade-policy">
+        <summary class="card-header bg-body fw-semibold">CHI grading</summary>
+        <div class="card-body">
+          <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-3">
+            <div>
+              <h2 class="h6 mb-1">How a grade is read</h2>
+              <p class="small text-body-secondary mb-0">Grade A is healthy. B, C, and worse need a newer image before the grade drops again.</p>
+            </div>
+            <div class="d-flex flex-wrap gap-2">
+              <span class="policy-context">UTC calendar days</span>
+              <span class="policy-context">EUS &amp; non-EUS</span>
+            </div>
+          </div>
+          <div class="row g-4 policy-guide mb-4">
+            <section class="col-12 col-lg-4">
+              <h3 class="h6">When the clock is read</h3>
+              <p>Days left count whole UTC days from the catalog scan until <span class="font-monospace">next_drop_date</span>.</p>
+              <p class="text-body-secondary mb-0">A passed date does not mean a replacement image is already published.</p>
+            </section>
+            <section class="col-12 col-lg-4">
+              <h3 class="h6">Which releases are EUS</h3>
+              <p>EUS is every even-numbered minor, such as 4.12, 4.14, and 5.0.</p>
+              <p class="text-body-secondary mb-0">Odd minors are Non-EUS. The release tabs use that rule.</p>
+            </section>
+            <section class="col-12 col-lg-4">
+              <h3 class="h6">What the KPI counts</h3>
+              <p>The target is at least 95% of graded images at A or B.</p>
+              <p class="text-body-secondary mb-0">This scan does not include CVE fix-delivery targets or a stage-to-production matrix.</p>
+            </section>
+          </div>
+          <div class="d-flex flex-wrap gap-2 border-top pt-3">
+            <a class="btn btn-outline-secondary btn-sm" href="https://access.redhat.com/kb/2803031" target="_blank" rel="noopener noreferrer">CHI grading <span class="ms-1" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
+          </div>
+        </div>
+      </details>
+
+      <p id="updated" class="small text-body-secondary mb-0"></p>
+    </div>
+  </main>
+  <script src="data.js?v=2"></script>
+  <script src="app.js?v=12"></script>
+</body>
+</html>
