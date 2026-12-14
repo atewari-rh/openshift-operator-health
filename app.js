@@ -1,6 +1,8 @@
 (function () {
   const $ = (id) => document.getElementById(id);
-  const report = window.IMAGE_HEALTH;
+  let report = { fetched_at: "", checked: 0, watch: 0, failed: 0, rows: [] };
+  let entries = [];
+  let byId = new Map();
   const PAGE_SIZE = 15;
   const NAME_LIMIT = 4;
   const NEXT_GRADE = { A: "B", B: "C", C: "D", D: "E", E: "F", F: "F" };
@@ -42,13 +44,11 @@
   let renderedGroups = new Map();
   let dismissedNotice = null;
 
-  if (!report || !Array.isArray(report.rows)) {
-    showNotice("Scan data is missing. Run build_data.py, then reload.", "warning", false);
-    return;
+  function applyReport(next) {
+    report = next;
+    entries = report.rows.map(normalize);
+    byId = new Map(entries.map((entry) => [entry.id, entry]));
   }
-
-  const entries = report.rows.map(normalize);
-  const byId = new Map(entries.map((entry) => [entry.id, entry]));
 
   function escapeHtml(value) {
     return String(value ?? "").replace(/[&<>"']/g, (char) => ({
@@ -529,7 +529,7 @@
     $("page-last").disabled = $("page-next").disabled = state.page === pageCount;
     $("pagination").hidden = matched.length === 0;
     $("empty").hidden = matched.length > 0;
-    $("updated").textContent = "Last catalog scan: " + scanLabel() + ". CHI forecasts use that scan’s schedule.";
+    $("updated").textContent = "CHI grades read from the Red Hat catalog at " + scanLabel() + ".";
   }
 
   function csvCell(value) {
@@ -715,5 +715,38 @@
   });
 
   readState();
-  render();
+  const loading = "Reading current CHI grades from the Red Hat catalog.";
+  showNotice(loading, "secondary", false);
+  if (typeof fetchOperatorHealth !== "function") {
+    showNotice("The catalog reader did not load. Reload the page.", "danger", false);
+    return;
+  }
+  fetchOperatorHealth({
+    onProgress(done, total, failed) {
+      const failures = failed ? " " + failed + " did not answer." : "";
+      showNotice(loading + " " + done + " of " + total + " repositories." + failures, "secondary", false);
+    },
+    onUpdate(next) {
+      applyReport(next);
+      render();
+    },
+  }).then((next) => {
+    applyReport(next);
+    render();
+    if (next.failed) {
+      showNotice(
+        next.failed + " of " + next.watch + " repositories did not return a grade. Shown grades were read from the catalog just now.",
+        "warning",
+        true
+      );
+    } else {
+      $("notice").hidden = true;
+    }
+  }).catch((error) => {
+    showNotice(
+      "Could not read CHI grades from the catalog. " + (error && error.message ? error.message : "Reload the page."),
+      "danger",
+      false
+    );
+  });
 })();

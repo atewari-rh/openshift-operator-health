@@ -15,24 +15,24 @@ The layout follows the telco operator health dashboard: a dark sidebar, release 
 
 Days left are whole UTC days from the scan time until the catalog `next_drop_date`. A passed date does not mean a replacement image is already published. Grade A is healthy. Grades B, C, and worse need a newer image before the grade drops again. CHI grading is described in [Red Hat knowledge base 2803031](https://access.redhat.com/kb/2803031).
 
-## How the data is built
+## How the grades are read
 
-`build_data.py` reads the image-health monitor report and writes `data.js`.
+The page does not keep CHI grades. Each visit asks the Red Hat catalog for the current grade of every repository on the watch list:
 
-1. It prefers `grades-including-a.json`.
-2. If that file is missing, it uses `grade-b-or-worse.json`.
-3. Both files are expected under `../ACM/skills/.claude/skills/image-health-monitor/references`, relative to this directory.
+`https://catalog.redhat.com/api/containers/v1/repositories/registry/registry.access.redhat.com/repository/<repository>/grades`
 
-Each report row becomes one dashboard record: component, repository, release tag, grade, days left, drop date, architectures, and catalog URL. The payload also keeps the scan time, how many repositories were checked, how many are on the watch list, and how many lookups failed.
+The letter is `freshness_grades[0].grade`. Days left are whole UTC days from that read until `next_drop_date`.
+
+`watchlist.json` only names the repositories and release tags to ask about. It has no grades. Refresh that list from the image-health monitor watch list with:
 
 ```bash
 python3 build_data.py
 ```
 
-Open index.html in a browser, or serve this directory so the scripts load reliably:
+Serve this directory so the scripts can load:
 ```bash
 python3 -m http.server 8756
 ```
-Refresh in the page reloads the current data.js. It does not run a new catalog scan.
+Refresh asks the catalog again.
 
 <img width="2558" height="1318" alt="image" src="https://github.com/user-attachments/assets/2c9d8ce3-752d-47dc-8ca1-a226cae5c6d2" />
