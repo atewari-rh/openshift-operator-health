@@ -673,7 +673,10 @@
     saveState();
     render();
   });
-  $("refresh").addEventListener("click", () => location.reload());
+  $("refresh").addEventListener("click", () => {
+    if (usingServer) loadFromServer();
+    else location.reload();
+  });
   $("notice-close").addEventListener("click", () => {
     if ($("notice-close").hidden) return;
     dismissedNotice = $("notice-message").textContent;
@@ -714,39 +717,81 @@
     render();
   });
 
-  readState();
-  const loading = "Reading current CHI grades from the Red Hat catalog.";
-  showNotice(loading, "secondary", false);
-  if (typeof fetchOperatorHealth !== "function") {
-    showNotice("The catalog reader did not load. Reload the page.", "danger", false);
-    return;
-  }
-  fetchOperatorHealth({
-    onProgress(done, total, failed) {
-      const failures = failed ? " " + failed + " did not answer." : "";
-      showNotice(loading + " " + done + " of " + total + " repositories." + failures, "secondary", false);
-    },
-    onUpdate(next) {
-      applyReport(next);
-      render();
-    },
-  }).then((next) => {
+  let usingServer = false;
+  let serverTimer = null;
+
+  function showReport(next, fresh) {
     applyReport(next);
     render();
     if (next.failed) {
+      const when = fresh ? "just now" : "during the latest catalog scan";
       showNotice(
-        next.failed + " of " + next.watch + " repositories did not return a grade. Shown grades were read from the catalog just now.",
+        next.failed + " of " + next.watch + " repositories did not return a grade. Shown grades were read from the catalog " + when + ".",
         "warning",
         true
       );
     } else {
       $("notice").hidden = true;
     }
-  }).catch((error) => {
-    showNotice(
-      "Could not read CHI grades from the catalog. " + (error && error.message ? error.message : "Reload the page."),
-      "danger",
-      false
-    );
-  });
+  }
+
+  function loadFromBrowser() {
+    usingServer = false;
+    const loading = "Reading current CHI grades from the Red Hat catalog.";
+    showNotice(loading, "secondary", false);
+    if (typeof fetchOperatorHealth !== "function") {
+      showNotice("The catalog reader did not load. Reload the page.", "danger", false);
+      return;
+    }
+    fetchOperatorHealth({
+      onProgress(done, total, failed) {
+        const failures = failed ? " " + failed + " did not answer." : "";
+        showNotice(loading + " " + done + " of " + total + " repositories." + failures, "secondary", false);
+      },
+      onUpdate(next) {
+        applyReport(next);
+        render();
+      },
+    }).then((next) => {
+      showReport(next, true);
+    }).catch((error) => {
+      showNotice(
+        "Could not read CHI grades from the catalog. " + (error && error.message ? error.message : "Reload the page."),
+        "danger",
+        false
+      );
+    });
+  }
+
+  function loadFromServer() {
+    usingServer = true;
+    clearTimeout(serverTimer);
+    fetch("/api/dashboard", { cache: "no-store" }).then((response) => {
+      if (response.status === 404) {
+        loadFromBrowser();
+        return null;
+      }
+      if (!response.ok) throw new Error("Server returned HTTP " + response.status);
+      return response.json();
+    }).then((data) => {
+      if (!data || !usingServer) return;
+      if (data.status !== "ready") {
+        showNotice(data.message || "Waiting for the first catalog scan.", "secondary", false);
+        serverTimer = setTimeout(loadFromServer, 5000);
+        return;
+      }
+      showReport(data, false);
+    }).catch((error) => {
+      if (!usingServer) return;
+      showNotice(
+        "Unable to load the catalog snapshot. " + (error && error.message ? error.message : "Retrying."),
+        "warning",
+        false
+      );
+      serverTimer = setTimeout(loadFromServer, 5000);
+    });
+  }
+
+  readState();
+  loadFromServer();
 })();
