@@ -34,3 +34,5 @@ Open index.html in a browser, or serve this directory so the scripts load reliab
 python3 -m http.server 8756
 ```
 Refresh in the page reloads the current data.js. It does not run a new catalog scan.
+
+<img width="2558" height="1318" alt="image" src="https://github.com/user-attachments/assets/2c9d8ce3-752d-47dc-8ca1-a226cae5c6d2" />
