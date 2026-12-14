@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Serve the dashboard and a catalog snapshot.
 
-The browser reads GET /api/dashboard. This process walks the watch list in
-the background and keeps the reduced rows in memory. days_left is calculated
+The browser reads GET /api/dashboard. A finished catalog scan is kept on disk
+and served immediately, including after a restart. A new scan runs in the
+background and replaces that result when it finishes. days_left is calculated
 when a request arrives, from the stored drop date and the current UTC day.
 """
 
@@ -10,6 +11,7 @@ from __future__ import annotations
 
 import json
 import mimetypes
+import os
 import threading
 import time
 import urllib.error
@@ -224,6 +226,7 @@ def scan_once() -> None:
         }
         with lock:
             snapshot = finished
+        save_snapshot(finished)
         print(
             f"catalog scan finished: {finished['checked']} checked, {finished['failed']} failed, {len(rows)} rows",
             flush=True,
@@ -233,6 +236,61 @@ def scan_once() -> None:
     finally:
         with lock:
             scanning = False
+
+
+def snapshot_file() -> Path:
+    configured = os.environ.get("SNAPSHOT_PATH", "").strip()
+    if configured:
+        return Path(configured)
+    return Path("/tmp/openshift-operator-health-snapshot.json")
+
+
+def snapshot_document(raw: object) -> dict | None:
+    if not isinstance(raw, dict) or not isinstance(raw.get("rows"), list):
+        return None
+    rows = [row for row in raw["rows"] if isinstance(row, dict)]
+    return {
+        "scanned_at": str(raw.get("scanned_at") or ""),
+        "checked": int(raw.get("checked") or 0),
+        "watch": int(raw.get("watch") or 0),
+        "failed": int(raw.get("failed") or 0),
+        "rows": rows,
+    }
+
+
+def load_snapshot() -> None:
+    global snapshot
+    path = snapshot_file()
+    if not path.is_file():
+        print(f"no saved snapshot at {path}", flush=True)
+        return
+    try:
+        document = snapshot_document(json.loads(path.read_text(encoding="utf-8")))
+    except (OSError, json.JSONDecodeError, TypeError, ValueError) as exc:
+        print(f"could not read saved snapshot: {exc}", flush=True)
+        return
+    if document is None:
+        print(f"saved snapshot at {path} was not usable", flush=True)
+        return
+    with lock:
+        snapshot = document
+    print(
+        f"loaded saved snapshot: {len(document['rows'])} rows from {document['scanned_at']}",
+        flush=True,
+    )
+
+
+def save_snapshot(document: dict) -> None:
+    path = snapshot_file()
+    temporary = path.with_suffix(path.suffix + ".tmp")
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        temporary.write_text(json.dumps(document), encoding="utf-8")
+        temporary.replace(path)
+    except OSError as exc:
+        print(f"could not save snapshot: {exc}", flush=True)
+        return
+    print(f"saved snapshot to {path}", flush=True)
 
 
 def scan_loop() -> None:
@@ -274,6 +332,8 @@ def safe_file(url_path: str) -> Path | None:
         candidate = candidate / "index.html"
     if not candidate.is_file():
         return None
+    if candidate.resolve() == snapshot_file().resolve():
+        return None
     return candidate
 
 
@@ -309,6 +369,7 @@ def main() -> None:
     import sys
 
     port = int(sys.argv[1]) if len(sys.argv) > 1 else 8080
+    load_snapshot()
     threading.Thread(target=scan_loop, daemon=True).start()
     server = ThreadingHTTPServer(("0.0.0.0", port), Handler)
     print(f"serving dashboard on http://0.0.0.0:{port}", flush=True)
