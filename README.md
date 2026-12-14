@@ -27,3 +27,10 @@ Each report row becomes one dashboard record: component, repository, release tag
 
 ```bash
 python3 build_data.py
+```
+
+Open index.html in a browser, or serve this directory so the scripts load reliably:
+```bash
+python3 -m http.server 8756
+```
+Refresh in the page reloads the current data.js. It does not run a new catalog scan.
