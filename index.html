@@ -12,7 +12,7 @@
   <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
   <script src="navigation-state.js?v=1"></script>
   <script src="navigation.js?v=1" defer></script>
-  <link rel="stylesheet" href="overview.css?v=1">
+  <link rel="stylesheet" href="overview.css?v=2">
 </head>
 <body class="dashboard-shell">
   <a class="visually-hidden-focusable" href="#main">Skip to content</a>
@@ -57,26 +57,9 @@
         <a class="nav-link" data-scope="non-eus" href="?scope=non-eus">Non-EUS</a>
       </nav>
 
-      <section aria-label="Production KPI" class="card mb-4">
-        <div class="card-body">
-          <div class="row g-4 align-items-center">
-            <div class="col-12 col-lg-6">
-              <div class="text-body-secondary small mb-1">Production images in A or B</div>
-              <div class="d-flex align-items-baseline gap-3">
-                <strong class="display-6 fw-semibold" id="kpi-percent">—</strong>
-                <span id="kpi-state" class="badge text-secondary-emphasis bg-secondary-subtle">No images</span>
-              </div>
-              <p class="small text-body-secondary mb-2" id="kpi-count"></p>
-              <div class="progress" role="progressbar" aria-label="Production images in A or B" aria-valuemin="0" aria-valuemax="100" id="kpi-progress" aria-valuenow="0">
-                <div class="progress-bar bg-warning" id="kpi-bar" style="width: 0%"></div>
-              </div>
-            </div>
-            <div class="col-4 col-lg-2"><div class="text-body-secondary small">At grade A</div><strong class="fs-3 fw-semibold" id="count-a">0</strong></div>
-            <div class="col-4 col-lg-2"><div class="text-body-secondary small">At grade B</div><strong class="fs-3 fw-semibold" id="count-b">0</strong></div>
-            <div class="col-4 col-lg-2"><div class="text-body-secondary small">At grade C or worse</div><strong class="fs-3 fw-semibold" id="count-degraded">0</strong></div>
-          </div>
-          <p id="coverage" class="small text-body-secondary mt-3 mb-0"></p>
-        </div>
+      <section class="summary" aria-label="Grade totals">
+        <p class="summary-kicker" id="summary-kicker"></p>
+        <div class="kpi-row" id="kpis"></div>
       </section>
 
       <section id="health-summary" class="mb-4" aria-labelledby="attention-heading">
@@ -229,6 +212,6 @@
     </div>
   </main>
   <script src="data.js?v=2"></script>
-  <script src="app.js?v=12"></script>
+  <script src="app.js?v=14"></script>
 </body>
 </html>

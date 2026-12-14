@@ -1,7 +1,7 @@
 (function () {
   const $ = (id) => document.getElementById(id);
   const report = window.IMAGE_HEALTH;
-  const PAGE_SIZE = 5;
+  const PAGE_SIZE = 15;
   const NAME_LIMIT = 4;
   const NEXT_GRADE = { A: "B", B: "C", C: "D", D: "E", E: "F", F: "F" };
   const collator = new Intl.Collator("en", { numeric: true, sensitivity: "base" });
@@ -21,6 +21,7 @@
     health: "all",
     risk: "all",
     drop: "all",
+    horizon: "all",
     search: "",
   };
   const dropLabels = {
@@ -128,6 +129,7 @@
       state[key] = normalizeSelection(key, state[key]);
     });
     if (!["soon", "14days"].includes(state.risk)) state.risk = "all";
+    if (state.horizon !== "14") state.horizon = "all";
     $("search").value = state.search;
   }
 
@@ -207,6 +209,7 @@
     if (state.release !== "all" && entry.release !== state.release) return false;
     if (state.health !== "all" && !state.health.split(",").includes(entry.grade || "unknown")) return false;
     if (state.drop !== "all" && !state.drop.split(",").includes(dropCategory(entry))) return false;
+    if (state.horizon === "14" && (entry.days_remaining === null || entry.days_remaining < 0 || entry.days_remaining > 14)) return false;
     const riskDays = state.risk === "14days" ? 14 : 7;
     if (state.risk !== "all") {
       if (entry.grade !== "B" || entry.days_remaining === null || entry.days_remaining < 0 || entry.days_remaining > riskDays) {
@@ -387,7 +390,7 @@
     document.querySelectorAll("[data-risk]").forEach((button) => {
       button.setAttribute("aria-pressed", String(state.risk === button.dataset.risk));
     });
-    const dirty = ["release", "health", "risk", "drop", "search"].some((key) => state[key] !== defaults[key]);
+    const dirty = ["release", "health", "risk", "drop", "horizon", "search"].some((key) => state[key] !== defaults[key]);
     $("reset").hidden = !dirty;
   }
 
@@ -456,44 +459,37 @@
     }[state.scope];
   }
 
+  const GRADE_CARDS = [
+    { grade: "D", label: "Grade D", hint: "Act on these first", tone: "tone-d" },
+    { grade: "C", label: "Grade C", hint: "Needs a newer image", tone: "tone-c" },
+    { grade: "B", label: "Grade B", hint: "Grade will drop", tone: "tone-b" },
+    { grade: "A", label: "Grade A", hint: "Healthy", tone: "tone-a" },
+  ];
+
   function renderKpi(scoped) {
-    let healthy = 0;
-    let gradeB = 0;
-    let gradeA = 0;
-    let degraded = 0;
-    let unknown = 0;
+    const counts = { A: 0, B: 0, C: 0, D: 0, E: 0, F: 0, soon: 0 };
     scoped.forEach((entry) => {
-      if (!entry.grade) unknown += 1;
-      else if (entry.grade === "A" || entry.grade === "B") {
-        healthy += 1;
-        if (entry.grade === "A") gradeA += 1;
-        if (entry.grade === "B") gradeB += 1;
-      } else degraded += 1;
+      if (counts[entry.grade] !== undefined) counts[entry.grade] += 1;
+      if (entry.days_remaining !== null && entry.days_remaining >= 0 && entry.days_remaining <= 14) counts.soon += 1;
     });
-    const total = scoped.length;
-    const pct = total ? (healthy / total) * 100 : null;
-    const met = total ? pct >= 95 : null;
-    $("kpi-percent").textContent = pct === null ? "—" : pct.toFixed(1) + "%";
-    $("kpi-count").textContent = healthy + " of " + total + " images · Target ≥95%";
-    const tone = met === null ? "secondary" : met ? "success" : "warning";
-    $("kpi-state").className = "badge text-" + tone + "-emphasis bg-" + tone + "-subtle";
-    $("kpi-state").textContent = met === null ? "No images" : met ? "Target met" : "Below target";
-    $("kpi-bar").style.width = (pct || 0) + "%";
-    $("kpi-bar").className = "progress-bar bg-" + (met ? "success" : "warning");
-    $("kpi-progress").setAttribute("aria-valuenow", pct || 0);
-    $("count-a").textContent = gradeA.toLocaleString();
-    $("count-b").textContent = gradeB.toLocaleString();
-    $("count-degraded").textContent = degraded.toLocaleString();
-    const failed = Number(report.failed) || 0;
-    const watched = Number(report.watch) || 0;
-    if (unknown) {
-      $("coverage").textContent = unknown + " images have no current grade. They remain in the total and are not counted as A/B.";
-    } else if (failed) {
-      $("coverage").textContent = failed + " of " + watched.toLocaleString() +
-        " watched repositories did not return a grade and are excluded from these totals.";
-    } else {
-      $("coverage").textContent = "Every watched repository in this release tab has a current grade.";
-    }
+    const cards = GRADE_CARDS.map((card) => Object.assign({}, card, { value: counts[card.grade] || 0 })).concat([
+      { horizon: "14", label: "Drop within 14 days", hint: "Any grade", value: counts.soon, tone: "" },
+    ]);
+    $("kpis").innerHTML = cards.map((card) => {
+      const active = card.grade
+        ? state.health === card.grade && state.risk === "all" && state.drop === "all" && state.horizon === "all"
+        : state.horizon === "14" && state.health === "all" && state.risk === "all" && state.drop === "all";
+      return '<button type="button" class="kpi ' + card.tone + (active ? " is-active" : "") + '" data-grade="' +
+        (card.grade || "") + '" data-horizon="' + (card.horizon || "") + '">' +
+        '<span class="kpi-label">' + card.label + "</span>" +
+        '<span class="kpi-value">' + card.value.toLocaleString() + "</span>" +
+        '<span class="kpi-hint">' + card.hint + "</span></button>";
+    }).join("");
+    const components = new Set(scoped.map((entry) => entry.area)).size;
+    const scopeLabel = { all: "all releases", eus: "EUS releases", "non-eus": "Non-EUS releases" }[state.scope];
+    $("summary-kicker").textContent = scoped.length.toLocaleString() + " images across " + components +
+      " components on " + scopeLabel + ". " + report.checked + " of " + report.watch +
+      " mapped repositories returned grades.";
   }
 
   function render() {
@@ -649,6 +645,27 @@
       $("image-table").focus({ preventScroll: true });
       $("image-table").scrollIntoView({ block: "nearest" });
     });
+  });
+  $("kpis").addEventListener("click", (event) => {
+    const card = event.target.closest("button");
+    if (!card) return;
+    state.page = 1;
+    if (card.dataset.horizon === "14") {
+      const on = state.horizon === "14" && state.health === "all" && state.risk === "all" && state.drop === "all";
+      state.horizon = on ? "all" : "14";
+      state.health = "all";
+      state.risk = "all";
+      state.drop = "all";
+    } else {
+      const grade = card.dataset.grade;
+      const on = state.health === grade && state.risk === "all" && state.drop === "all" && state.horizon === "all";
+      state.health = on ? "all" : grade;
+      state.risk = "all";
+      state.drop = "all";
+      state.horizon = "all";
+    }
+    saveState();
+    render();
   });
   $("reset").addEventListener("click", () => {
     state = { ...defaults, scope: state.scope };
