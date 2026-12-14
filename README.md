@@ -23,7 +23,7 @@ The page does not keep CHI grades. Each visit asks the Red Hat catalog for the c
 
 The letter is `freshness_grades[0].grade`. Days left are whole UTC days from that read until `next_drop_date`.
 
-`watchlist.json` only names the repositories and release tags to ask about. It has no grades. Refresh that list from the image-health monitor watch list with:
+`containers-to-scan.yaml` in this directory names every repository and release to ask about. `watchlist.json` is that same list in the shape the page reads. It has no grades. Refresh it with:
 
 ```bash
 python3 build_data.py

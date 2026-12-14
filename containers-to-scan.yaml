@@ -1,0 +1,2340 @@
+# Images checked by the image health scan.
+# versions are OpenShift stream numbers. The scanner reads each one as catalog tag v<version>.
+# Refresh this file on purpose from delivery_component_mapping.yml. The daily run does not download it.
+registry: registry.access.redhat.com
+images:
+  - component: "apiserver-auth"
+    repository: "openshift4/ose-cluster-authentication-operator"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "apiserver-auth"
+    repository: "openshift4/ose-cluster-authentication-rhel9-operator"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "apiserver-auth"
+    repository: "openshift4/ose-kube-rbac-proxy"
+    versions: ["4.12", "4.13", "4.14", "4.15"]
+  - component: "apiserver-auth"
+    repository: "openshift4/ose-kube-rbac-proxy-rhel9"
+    versions: ["4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "apiserver-auth"
+    repository: "openshift4/ose-oauth-proxy"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "apiserver-auth"
+    repository: "openshift4/ose-oauth-proxy-rhel9"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "apiserver-auth"
+    repository: "openshift4/ose-oauth-server-rhel8"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "apiserver-auth"
+    repository: "openshift4/ose-oauth-server-rhel9"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "apiserver-auth"
+    repository: "openshift5/ose-cluster-authentication-rhel9-operator"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "apiserver-auth"
+    repository: "openshift5/ose-kube-rbac-proxy-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "apiserver-auth"
+    repository: "openshift5/ose-oauth-proxy-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "apiserver-auth"
+    repository: "openshift5/ose-oauth-server-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "autoscaling / karpenter"
+    repository: "openshift4/aws-karpenter-provider-aws-rhel9"
+    versions: ["4.19", "4.20", "4.21", "4.22"]
+  - component: "autoscaling / karpenter"
+    repository: "openshift5/aws-karpenter-provider-aws-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "autoscaling / karpenter"
+    repository: "openshift5/azure-karpenter-provider-azure-rhel9"
+    versions: ["5.1", "5.2"]
+  - component: "autoscaling / karpenter"
+    repository: "openshift5/karpenter-operator-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Bare Metal Hardware Provisioning / baremetal-operator"
+    repository: "openshift4/ose-baremetal-rhel8-operator"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Bare Metal Hardware Provisioning / baremetal-operator"
+    repository: "openshift4/ose-baremetal-rhel9-operator"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Bare Metal Hardware Provisioning / baremetal-operator"
+    repository: "openshift5/ose-baremetal-rhel9-operator"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Bare Metal Hardware Provisioning / cluster-api-provider"
+    repository: "openshift4/ose-baremetal-cluster-api-controllers-rhel9"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Bare Metal Hardware Provisioning / cluster-api-provider"
+    repository: "openshift4/ose-baremetal-machine-controllers"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Bare Metal Hardware Provisioning / cluster-api-provider"
+    repository: "openshift4/ose-baremetal-machine-controllers-rhel9"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Bare Metal Hardware Provisioning / cluster-api-provider"
+    repository: "openshift5/ose-baremetal-cluster-api-controllers-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Bare Metal Hardware Provisioning / cluster-api-provider"
+    repository: "openshift5/ose-baremetal-machine-controllers-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Bare Metal Hardware Provisioning / cluster-baremetal-operator"
+    repository: "openshift4/ose-cluster-baremetal-operator-rhel8"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Bare Metal Hardware Provisioning / cluster-baremetal-operator"
+    repository: "openshift4/ose-cluster-baremetal-operator-rhel9"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Bare Metal Hardware Provisioning / cluster-baremetal-operator"
+    repository: "openshift5/ose-cluster-baremetal-operator-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Bare Metal Hardware Provisioning / ironic"
+    repository: "openshift4/ose-ironic-agent-rhel9"
+    versions: ["4.12", "4.13", "4.14", "4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Bare Metal Hardware Provisioning / ironic"
+    repository: "openshift4/ose-ironic-machine-os-downloader-rhel9"
+    versions: ["4.12", "4.13", "4.14", "4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Bare Metal Hardware Provisioning / ironic"
+    repository: "openshift4/ose-ironic-rhel9"
+    versions: ["4.12", "4.13", "4.14", "4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Bare Metal Hardware Provisioning / ironic"
+    repository: "openshift4/ose-ironic-static-ip-manager-rhel9"
+    versions: ["4.12", "4.13", "4.14", "4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Bare Metal Hardware Provisioning / ironic"
+    repository: "openshift5/ose-ironic-agent-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Bare Metal Hardware Provisioning / ironic"
+    repository: "openshift5/ose-ironic-machine-os-downloader-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Bare Metal Hardware Provisioning / ironic"
+    repository: "openshift5/ose-ironic-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Bare Metal Hardware Provisioning / ironic"
+    repository: "openshift5/ose-ironic-static-ip-manager-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Bare Metal Hardware Provisioning / OS Image Provider"
+    repository: "openshift4/ose-image-customization-controller-rhel8"
+    versions: ["4.12", "4.13", "4.14", "4.15"]
+  - component: "Bare Metal Hardware Provisioning / OS Image Provider"
+    repository: "openshift4/ose-image-customization-controller-rhel9"
+    versions: ["4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Bare Metal Hardware Provisioning / OS Image Provider"
+    repository: "openshift4/ose-machine-os-images-rhel8"
+    versions: ["4.12", "4.13", "4.14", "4.15"]
+  - component: "Bare Metal Hardware Provisioning / OS Image Provider"
+    repository: "openshift4/ose-machine-os-images-rhel9"
+    versions: ["4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Bare Metal Hardware Provisioning / OS Image Provider"
+    repository: "openshift5/ose-image-customization-controller-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Bare Metal Hardware Provisioning / OS Image Provider"
+    repository: "openshift5/ose-machine-os-images-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Build"
+    repository: "openshift4/ose-docker-builder"
+    versions: ["4.12", "4.13", "4.14", "4.15"]
+  - component: "Build"
+    repository: "openshift4/ose-docker-builder-rhel9"
+    versions: ["4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Build"
+    repository: "openshift5/ose-docker-builder-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Cloud Compute / Cloud Controller Manager"
+    repository: "openshift4/ose-alibaba-cloud-controller-manager-rhel8"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Cloud Compute / Cloud Controller Manager"
+    repository: "openshift4/ose-alibaba-cloud-controller-manager-rhel9"
+    versions: ["4.15", "4.16"]
+  - component: "Cloud Compute / Cloud Controller Manager"
+    repository: "openshift4/ose-aws-cloud-controller-manager-rhel8"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Cloud Compute / Cloud Controller Manager"
+    repository: "openshift4/ose-aws-cloud-controller-manager-rhel9"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Cloud Compute / Cloud Controller Manager"
+    repository: "openshift4/ose-azure-cloud-controller-manager-rhel8"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Cloud Compute / Cloud Controller Manager"
+    repository: "openshift4/ose-azure-cloud-controller-manager-rhel9"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Cloud Compute / Cloud Controller Manager"
+    repository: "openshift4/ose-azure-cloud-node-manager-rhel8"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Cloud Compute / Cloud Controller Manager"
+    repository: "openshift4/ose-azure-cloud-node-manager-rhel9"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Cloud Compute / Cloud Controller Manager"
+    repository: "openshift4/ose-cluster-cloud-controller-manager-operator-rhel8"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Cloud Compute / Cloud Controller Manager"
+    repository: "openshift4/ose-cluster-cloud-controller-manager-rhel9-operator"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Cloud Compute / Cloud Controller Manager"
+    repository: "openshift4/ose-gcp-cloud-controller-manager-rhel8"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Cloud Compute / Cloud Controller Manager"
+    repository: "openshift4/ose-gcp-cloud-controller-manager-rhel9"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Cloud Compute / Cloud Controller Manager"
+    repository: "openshift4/ose-ibm-cloud-controller-manager-rhel8"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Cloud Compute / Cloud Controller Manager"
+    repository: "openshift4/ose-ibm-cloud-controller-manager-rhel9"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Cloud Compute / Cloud Controller Manager"
+    repository: "openshift4/ose-kubevirt-cloud-controller-manager-rhel8"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Cloud Compute / Cloud Controller Manager"
+    repository: "openshift4/ose-kubevirt-cloud-controller-manager-rhel9"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Cloud Compute / Cloud Controller Manager"
+    repository: "openshift4/ose-nutanix-cloud-controller-manager-rhel8"
+    versions: ["4.13", "4.14"]
+  - component: "Cloud Compute / Cloud Controller Manager"
+    repository: "openshift4/ose-nutanix-cloud-controller-manager-rhel9"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Cloud Compute / Cloud Controller Manager"
+    repository: "openshift4/ose-vsphere-cloud-controller-manager-rhel8"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Cloud Compute / Cloud Controller Manager"
+    repository: "openshift4/ose-vsphere-cloud-controller-manager-rhel9"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Cloud Compute / Cloud Controller Manager"
+    repository: "openshift5/ose-aws-cloud-controller-manager-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Cloud Compute / Cloud Controller Manager"
+    repository: "openshift5/ose-azure-cloud-controller-manager-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Cloud Compute / Cloud Controller Manager"
+    repository: "openshift5/ose-azure-cloud-node-manager-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Cloud Compute / Cloud Controller Manager"
+    repository: "openshift5/ose-cluster-cloud-controller-manager-rhel9-operator"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Cloud Compute / Cloud Controller Manager"
+    repository: "openshift5/ose-gcp-cloud-controller-manager-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Cloud Compute / Cloud Controller Manager"
+    repository: "openshift5/ose-ibm-cloud-controller-manager-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Cloud Compute / Cloud Controller Manager"
+    repository: "openshift5/ose-kubevirt-cloud-controller-manager-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Cloud Compute / Cloud Controller Manager"
+    repository: "openshift5/ose-nutanix-cloud-controller-manager-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Cloud Compute / Cloud Controller Manager"
+    repository: "openshift5/ose-vsphere-cloud-controller-manager-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Cloud Compute / Cluster API Providers"
+    repository: "openshift4/azure-service-rhel9-operator"
+    versions: ["4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Cloud Compute / Cluster API Providers"
+    repository: "openshift4/ose-aws-cluster-api-controllers-rhel8"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Cloud Compute / Cluster API Providers"
+    repository: "openshift4/ose-aws-cluster-api-controllers-rhel9"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Cloud Compute / Cluster API Providers"
+    repository: "openshift4/ose-azure-cluster-api-controllers-rhel8"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Cloud Compute / Cluster API Providers"
+    repository: "openshift4/ose-azure-cluster-api-controllers-rhel9"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Cloud Compute / Cluster API Providers"
+    repository: "openshift4/ose-cluster-api-rhel8"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Cloud Compute / Cluster API Providers"
+    repository: "openshift4/ose-cluster-api-rhel9"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Cloud Compute / Cluster API Providers"
+    repository: "openshift4/ose-cluster-capi-operator-container-rhel8"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Cloud Compute / Cluster API Providers"
+    repository: "openshift4/ose-cluster-capi-rhel8-operator"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Cloud Compute / Cluster API Providers"
+    repository: "openshift4/ose-cluster-capi-rhel9-operator"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Cloud Compute / Cluster API Providers"
+    repository: "openshift4/ose-cluster-kube-cluster-api-rhel8-operator"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Cloud Compute / Cluster API Providers"
+    repository: "openshift4/ose-cluster-kube-cluster-api-rhel9-operator"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20"]
+  - component: "Cloud Compute / Cluster API Providers"
+    repository: "openshift4/ose-gcp-cluster-api-controllers-rhel8"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Cloud Compute / Cluster API Providers"
+    repository: "openshift4/ose-gcp-cluster-api-controllers-rhel9"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Cloud Compute / Cluster API Providers"
+    repository: "openshift4/ose-vsphere-cluster-api-controllers-rhel8"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Cloud Compute / Cluster API Providers"
+    repository: "openshift4/ose-vsphere-cluster-api-controllers-rhel9"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Cloud Compute / Cluster API Providers"
+    repository: "openshift5/azure-service-rhel9-operator"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Cloud Compute / Cluster API Providers"
+    repository: "openshift5/ose-aws-cluster-api-controllers-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Cloud Compute / Cluster API Providers"
+    repository: "openshift5/ose-azure-cluster-api-controllers-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Cloud Compute / Cluster API Providers"
+    repository: "openshift5/ose-cluster-api-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Cloud Compute / Cluster API Providers"
+    repository: "openshift5/ose-cluster-capi-rhel9-operator"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Cloud Compute / Cluster API Providers"
+    repository: "openshift5/ose-gcp-cluster-api-controllers-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Cloud Compute / Cluster API Providers"
+    repository: "openshift5/ose-vsphere-cluster-api-controllers-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Cloud Compute / ControlPlaneMachineSet"
+    repository: "openshift4/ose-cluster-control-plane-machine-set-operator-rhel8"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Cloud Compute / ControlPlaneMachineSet"
+    repository: "openshift4/ose-cluster-control-plane-machine-set-rhel9-operator"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Cloud Compute / ControlPlaneMachineSet"
+    repository: "openshift5/ose-cluster-control-plane-machine-set-rhel9-operator"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Cloud Compute / IBM Provider"
+    repository: "openshift4/ose-ibmcloud-cluster-api-controllers-rhel8"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Cloud Compute / IBM Provider"
+    repository: "openshift4/ose-ibmcloud-cluster-api-controllers-rhel9"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Cloud Compute / IBM Provider"
+    repository: "openshift4/ose-ibmcloud-machine-controllers-rhel8"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Cloud Compute / IBM Provider"
+    repository: "openshift4/ose-ibmcloud-machine-controllers-rhel9"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Cloud Compute / IBM Provider"
+    repository: "openshift4/ose-powervs-machine-controllers-rhel8"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Cloud Compute / IBM Provider"
+    repository: "openshift4/ose-powervs-machine-controllers-rhel9"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Cloud Compute / IBM Provider"
+    repository: "openshift5/ose-ibmcloud-cluster-api-controllers-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Cloud Compute / IBM Provider"
+    repository: "openshift5/ose-ibmcloud-machine-controllers-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Cloud Compute / IBM Provider"
+    repository: "openshift5/ose-powervs-machine-controllers-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Cloud Compute / KubeVirt Provider"
+    repository: "openshift4/kubevirt-csi-driver-rhel8"
+    versions: ["4.12", "4.13", "4.14", "4.15"]
+  - component: "Cloud Compute / KubeVirt Provider"
+    repository: "openshift4/kubevirt-csi-driver-rhel9"
+    versions: ["4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Cloud Compute / KubeVirt Provider"
+    repository: "openshift5/kubevirt-csi-driver-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Cloud Compute / Libvirt Provider"
+    repository: "openshift4/ose-libvirt-machine-controllers"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Cloud Compute / Libvirt Provider"
+    repository: "openshift4/ose-libvirt-machine-controllers-rhel9"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19"]
+  - component: "Cloud Compute / Machine API Providers"
+    repository: "openshift4/ose-alibaba-machine-controllers-rhel8"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Cloud Compute / Machine API Providers"
+    repository: "openshift4/ose-alibaba-machine-controllers-rhel9"
+    versions: ["4.15", "4.16"]
+  - component: "Cloud Compute / Machine API Providers"
+    repository: "openshift4/ose-machine-api-operator"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Cloud Compute / Machine API Providers"
+    repository: "openshift4/ose-machine-api-provider-aws-rhel8"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Cloud Compute / Machine API Providers"
+    repository: "openshift4/ose-machine-api-provider-aws-rhel9"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Cloud Compute / Machine API Providers"
+    repository: "openshift4/ose-machine-api-provider-azure-rhel8"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Cloud Compute / Machine API Providers"
+    repository: "openshift4/ose-machine-api-provider-azure-rhel9"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Cloud Compute / Machine API Providers"
+    repository: "openshift4/ose-machine-api-provider-gcp-rhel8"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Cloud Compute / Machine API Providers"
+    repository: "openshift4/ose-machine-api-provider-gcp-rhel9"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Cloud Compute / Machine API Providers"
+    repository: "openshift4/ose-machine-api-rhel9-operator"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Cloud Compute / Machine API Providers"
+    repository: "openshift5/ose-machine-api-provider-aws-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Cloud Compute / Machine API Providers"
+    repository: "openshift5/ose-machine-api-provider-azure-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Cloud Compute / Machine API Providers"
+    repository: "openshift5/ose-machine-api-provider-gcp-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Cloud Compute / Machine API Providers"
+    repository: "openshift5/ose-machine-api-rhel9-operator"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Cloud Compute / Machine CSR Approver"
+    repository: "openshift4/ose-cluster-machine-approver"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Cloud Compute / Machine CSR Approver"
+    repository: "openshift4/ose-cluster-machine-approver-rhel9"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Cloud Compute / Machine CSR Approver"
+    repository: "openshift5/ose-cluster-machine-approver-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Cloud Compute / Nutanix Provider"
+    repository: "openshift4/ose-nutanix-machine-controllers-rhel8"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Cloud Compute / Nutanix Provider"
+    repository: "openshift4/ose-nutanix-machine-controllers-rhel9"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Cloud Compute / Nutanix Provider"
+    repository: "openshift5/cluster-api-provider-nutanix-rhel9"
+    versions: ["5.1", "5.2"]
+  - component: "Cloud Compute / Nutanix Provider"
+    repository: "openshift5/ose-nutanix-machine-controllers-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Cloud Compute / OpenStack Provider"
+    repository: "openshift4/openstack-resource-controller-rhel9"
+    versions: ["4.19", "4.20", "4.21", "4.22"]
+  - component: "Cloud Compute / OpenStack Provider"
+    repository: "openshift4/ose-machine-api-provider-openstack-rhel8"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Cloud Compute / OpenStack Provider"
+    repository: "openshift4/ose-machine-api-provider-openstack-rhel9"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Cloud Compute / OpenStack Provider"
+    repository: "openshift4/ose-openstack-cluster-api-controllers-rhel8"
+    versions: ["4.15"]
+  - component: "Cloud Compute / OpenStack Provider"
+    repository: "openshift4/ose-openstack-cluster-api-controllers-rhel9"
+    versions: ["4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Cloud Compute / OpenStack Provider"
+    repository: "openshift4/ose-openstack-machine-controllers"
+    versions: ["4.12"]
+  - component: "Cloud Compute / OpenStack Provider"
+    repository: "openshift5/openstack-resource-controller-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Cloud Compute / OpenStack Provider"
+    repository: "openshift5/ose-machine-api-provider-openstack-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Cloud Compute / OpenStack Provider"
+    repository: "openshift5/ose-openstack-cluster-api-controllers-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Cloud Compute / oVirt Provider"
+    repository: "openshift4/ose-ovirt-machine-controllers-rhel8"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Cloud Credential Operator"
+    repository: "openshift4/ose-aws-pod-identity-webhook-rhel8"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Cloud Credential Operator"
+    repository: "openshift4/ose-aws-pod-identity-webhook-rhel9"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Cloud Credential Operator"
+    repository: "openshift4/ose-azure-workload-identity-webhook-rhel8"
+    versions: ["4.14", "4.15"]
+  - component: "Cloud Credential Operator"
+    repository: "openshift4/ose-azure-workload-identity-webhook-rhel9"
+    versions: ["4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Cloud Credential Operator"
+    repository: "openshift4/ose-cloud-credential-operator"
+    versions: ["4.12", "4.13", "4.14", "4.15"]
+  - component: "Cloud Credential Operator"
+    repository: "openshift4/ose-cloud-credential-rhel9-operator"
+    versions: ["4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Cloud Credential Operator"
+    repository: "openshift4/ose-gcp-workload-identity-federation-webhook-rhel9"
+    versions: ["4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Cloud Credential Operator"
+    repository: "openshift5/ose-aws-pod-identity-webhook-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Cloud Credential Operator"
+    repository: "openshift5/ose-azure-workload-identity-webhook-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Cloud Credential Operator"
+    repository: "openshift5/ose-cloud-credential-rhel9-operator"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Cloud Credential Operator"
+    repository: "openshift5/ose-gcp-workload-identity-federation-webhook-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Cloud Native Events / Cloud Event Proxy"
+    repository: "openshift4/cloud-event-proxy-rhel8"
+    versions: ["4.12", "4.14"]
+  - component: "Cloud Native Events / Cloud Event Proxy"
+    repository: "openshift4/ose-cloud-event-proxy"
+    versions: ["4.12", "4.13"]
+  - component: "Cloud Native Events / Cloud Event Proxy"
+    repository: "openshift4/ose-cloud-event-proxy-rhel8"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Cloud Native Events / Cloud Event Proxy"
+    repository: "openshift4/ose-cloud-event-proxy-rhel9"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Cloud Native Events / Cloud Event Proxy"
+    repository: "openshift5/ose-cloud-event-proxy-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Cluster Autoscaler"
+    repository: "openshift4/ose-cluster-autoscaler"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Cluster Autoscaler"
+    repository: "openshift4/ose-cluster-autoscaler-operator"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Cluster Autoscaler"
+    repository: "openshift4/ose-cluster-autoscaler-rhel9"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Cluster Autoscaler"
+    repository: "openshift4/ose-cluster-autoscaler-rhel9-operator"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Cluster Autoscaler"
+    repository: "openshift5/ose-cluster-autoscaler-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Cluster Autoscaler"
+    repository: "openshift5/ose-cluster-autoscaler-rhel9-operator"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Cluster Resource Override Admission Operator"
+    repository: "openshift4/ose-clusterresourceoverride-rhel8"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Cluster Resource Override Admission Operator"
+    repository: "openshift4/ose-clusterresourceoverride-rhel8-operator"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Cluster Resource Override Admission Operator"
+    repository: "openshift4/ose-clusterresourceoverride-rhel9"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Cluster Resource Override Admission Operator"
+    repository: "openshift4/ose-clusterresourceoverride-rhel9-operator"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Cluster Resource Override Admission Operator"
+    repository: "openshift5/ose-clusterresourceoverride-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Cluster Resource Override Admission Operator"
+    repository: "openshift5/ose-clusterresourceoverride-rhel9-operator"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Cluster Update Lightspeed Skills"
+    repository: "openshift5/agentic-skills"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Cluster Version Operator"
+    repository: "openshift4/ose-cluster-version-operator"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Cluster Version Operator"
+    repository: "openshift4/ose-cluster-version-rhel9-operator"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Cluster Version Operator"
+    repository: "openshift5/ose-cluster-version-rhel9-operator"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "config-operator"
+    repository: "openshift4/ose-cluster-config-api-rhel9"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "config-operator"
+    repository: "openshift4/ose-cluster-config-operator"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "config-operator"
+    repository: "openshift4/ose-cluster-config-rhel9-operator"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "config-operator"
+    repository: "openshift5/ose-cluster-config-api-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "config-operator"
+    repository: "openshift5/ose-cluster-config-rhel9-operator"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Driver Toolkit"
+    repository: "openshift4/driver-toolkit-rhel8"
+    versions: ["4.12"]
+  - component: "Driver Toolkit"
+    repository: "openshift4/driver-toolkit-rhel9"
+    versions: ["4.13", "4.14", "4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Driver Toolkit"
+    repository: "openshift5/driver-toolkit-rhel10"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Driver Toolkit"
+    repository: "openshift5/driver-toolkit-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Etcd"
+    repository: "openshift4/ose-cluster-etcd-rhel8-operator"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Etcd"
+    repository: "openshift4/ose-cluster-etcd-rhel9-operator"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Etcd"
+    repository: "openshift4/ose-etcd"
+    versions: ["4.12"]
+  - component: "Etcd"
+    repository: "openshift4/ose-etcd-rhel9"
+    versions: ["4.13", "4.14", "4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Etcd"
+    repository: "openshift5/ose-cluster-etcd-rhel9-operator"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Etcd"
+    repository: "openshift5/ose-etcd-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "HyperShift"
+    repository: "openshift4/aws-kms-encryption-provider-rhel9"
+    versions: ["4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "HyperShift"
+    repository: "openshift4/aws-node-termination-handler-rhel9"
+    versions: ["4.22"]
+  - component: "HyperShift"
+    repository: "openshift4/azure-kms-encryption-provider-rhel9"
+    versions: ["4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "HyperShift"
+    repository: "openshift4/ose-hypershift-rhel8"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "HyperShift"
+    repository: "openshift4/ose-hypershift-rhel9"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "HyperShift"
+    repository: "openshift5/aws-kms-encryption-provider-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "HyperShift"
+    repository: "openshift5/aws-node-termination-handler-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "HyperShift"
+    repository: "openshift5/azure-kms-encryption-provider-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "HyperShift"
+    repository: "openshift5/ose-hypershift-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Image Registry"
+    repository: "openshift4/ose-cluster-image-registry-operator"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Image Registry"
+    repository: "openshift4/ose-cluster-image-registry-rhel9-operator"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Image Registry"
+    repository: "openshift4/ose-docker-registry"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Image Registry"
+    repository: "openshift4/ose-docker-registry-rhel9"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Image Registry"
+    repository: "openshift5/ose-cluster-image-registry-rhel9-operator"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Image Registry"
+    repository: "openshift5/ose-docker-registry-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Insights Operator"
+    repository: "openshift4/ose-insights-rhel8-operator"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Insights Operator"
+    repository: "openshift4/ose-insights-rhel9-operator"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Insights Operator"
+    repository: "openshift5/ose-insights-rhel9-operator"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "insights-runtime-extractor"
+    repository: "openshift4/insights-runtime-exporter-rhel9"
+    versions: ["4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "insights-runtime-extractor"
+    repository: "openshift4/insights-runtime-extractor-rhel9"
+    versions: ["4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "insights-runtime-extractor"
+    repository: "openshift5/insights-runtime-exporter-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "insights-runtime-extractor"
+    repository: "openshift5/insights-runtime-extractor-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Installer / Agent based installation"
+    repository: "openshift4/ose-agent-installer-api-server-rhel8"
+    versions: ["4.12", "4.13", "4.14", "4.15"]
+  - component: "Installer / Agent based installation"
+    repository: "openshift4/ose-agent-installer-api-server-rhel9"
+    versions: ["4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Installer / Agent based installation"
+    repository: "openshift4/ose-agent-installer-csr-approver-rhel8"
+    versions: ["4.12", "4.13", "4.14", "4.15"]
+  - component: "Installer / Agent based installation"
+    repository: "openshift4/ose-agent-installer-csr-approver-rhel9"
+    versions: ["4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Installer / Agent based installation"
+    repository: "openshift4/ose-agent-installer-node-agent-rhel8"
+    versions: ["4.12", "4.13"]
+  - component: "Installer / Agent based installation"
+    repository: "openshift4/ose-agent-installer-node-agent-rhel9"
+    versions: ["4.14", "4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Installer / Agent based installation"
+    repository: "openshift4/ose-agent-installer-orchestrator-rhel8"
+    versions: ["4.12", "4.13", "4.14", "4.15"]
+  - component: "Installer / Agent based installation"
+    repository: "openshift4/ose-agent-installer-orchestrator-rhel9"
+    versions: ["4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Installer / Agent based installation"
+    repository: "openshift4/ose-agent-installer-utils-rhel9"
+    versions: ["4.14", "4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Installer / Agent based installation"
+    repository: "openshift5/ose-agent-installer-api-server-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Installer / Agent based installation"
+    repository: "openshift5/ose-agent-installer-csr-approver-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Installer / Agent based installation"
+    repository: "openshift5/ose-agent-installer-node-agent-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Installer / Agent based installation"
+    repository: "openshift5/ose-agent-installer-orchestrator-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Installer / Agent based installation"
+    repository: "openshift5/ose-agent-installer-utils-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Installer / Disconnected UI"
+    repository: "openshift4/ose-agent-installer-ui-rhel9"
+    versions: ["4.20", "4.21", "4.22"]
+  - component: "Installer / Disconnected UI"
+    repository: "openshift5/ose-agent-installer-ui-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Installer / OpenShift on OpenStack"
+    repository: "openshift4/ose-csi-driver-manila-rhel8"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Installer / OpenShift on OpenStack"
+    repository: "openshift4/ose-csi-driver-manila-rhel8-operator"
+    versions: ["4.12", "4.13", "4.14", "4.15"]
+  - component: "Installer / OpenShift on OpenStack"
+    repository: "openshift4/ose-csi-driver-manila-rhel9"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Installer / OpenShift on OpenStack"
+    repository: "openshift4/ose-csi-driver-manila-rhel9-operator"
+    versions: ["4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Installer / OpenShift on OpenStack"
+    repository: "openshift4/ose-csi-driver-nfs-rhel8"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Installer / OpenShift on OpenStack"
+    repository: "openshift4/ose-csi-driver-nfs-rhel9"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Installer / OpenShift on OpenStack"
+    repository: "openshift4/ose-openstack-cinder-csi-driver-rhel8"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Installer / OpenShift on OpenStack"
+    repository: "openshift4/ose-openstack-cinder-csi-driver-rhel9"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Installer / OpenShift on OpenStack"
+    repository: "openshift4/ose-openstack-cloud-controller-manager-rhel8"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Installer / OpenShift on OpenStack"
+    repository: "openshift4/ose-openstack-cloud-controller-manager-rhel9"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Installer / OpenShift on OpenStack"
+    repository: "openshift5/ose-csi-driver-manila-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Installer / OpenShift on OpenStack"
+    repository: "openshift5/ose-csi-driver-manila-rhel9-operator"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Installer / OpenShift on OpenStack"
+    repository: "openshift5/ose-csi-driver-nfs-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Installer / OpenShift on OpenStack"
+    repository: "openshift5/ose-openstack-cinder-csi-driver-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Installer / OpenShift on OpenStack"
+    repository: "openshift5/ose-openstack-cloud-controller-manager-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Installer / openshift-installer"
+    repository: "openshift4/ose-baremetal-installer-rhel8"
+    versions: ["4.12", "4.13", "4.14", "4.15"]
+  - component: "Installer / openshift-installer"
+    repository: "openshift4/ose-baremetal-installer-rhel9"
+    versions: ["4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Installer / openshift-installer"
+    repository: "openshift4/ose-installer"
+    versions: ["4.12", "4.13", "4.14", "4.15"]
+  - component: "Installer / openshift-installer"
+    repository: "openshift4/ose-installer-altinfra-rhel8"
+    versions: ["4.15"]
+  - component: "Installer / openshift-installer"
+    repository: "openshift4/ose-installer-altinfra-rhel9"
+    versions: ["4.16", "4.17", "4.18"]
+  - component: "Installer / openshift-installer"
+    repository: "openshift4/ose-installer-artifacts"
+    versions: ["4.12", "4.13", "4.14", "4.15"]
+  - component: "Installer / openshift-installer"
+    repository: "openshift4/ose-installer-artifacts-rhel9"
+    versions: ["4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Installer / openshift-installer"
+    repository: "openshift4/ose-installer-rhel9"
+    versions: ["4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Installer / openshift-installer"
+    repository: "openshift5/ose-baremetal-installer-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Installer / openshift-installer"
+    repository: "openshift5/ose-installer-artifacts-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Installer / openshift-installer"
+    repository: "openshift5/ose-installer-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "kube-apiserver"
+    repository: "openshift4/ose-cluster-bootstrap"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "kube-apiserver"
+    repository: "openshift4/ose-cluster-bootstrap-rhel9"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "kube-apiserver"
+    repository: "openshift4/ose-cluster-kube-apiserver-operator"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "kube-apiserver"
+    repository: "openshift4/ose-cluster-kube-apiserver-rhel9-operator"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "kube-apiserver"
+    repository: "openshift4/ose-hyperkube"
+    versions: ["4.12", "4.13"]
+  - component: "kube-apiserver"
+    repository: "openshift4/ose-hyperkube-rhel9"
+    versions: ["4.14", "4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "kube-apiserver"
+    repository: "openshift4/ose-kube-proxy"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "kube-apiserver"
+    repository: "openshift4/ose-kube-proxy-rhel9"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "kube-apiserver"
+    repository: "openshift5/ose-cluster-bootstrap-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "kube-apiserver"
+    repository: "openshift5/ose-cluster-kube-apiserver-rhel9-operator"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "kube-apiserver"
+    repository: "openshift5/ose-hyperkube-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "kube-apiserver"
+    repository: "openshift5/ose-kube-proxy-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "kube-controller-manager"
+    repository: "openshift4/ose-cluster-kube-controller-manager-operator"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "kube-controller-manager"
+    repository: "openshift4/ose-cluster-kube-controller-manager-rhel9-operator"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "kube-controller-manager"
+    repository: "openshift4/ose-cluster-policy-controller-rhel8"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "kube-controller-manager"
+    repository: "openshift4/ose-cluster-policy-controller-rhel9"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "kube-controller-manager"
+    repository: "openshift5/ose-cluster-kube-controller-manager-rhel9-operator"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "kube-controller-manager"
+    repository: "openshift5/ose-cluster-policy-controller-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "kube-scheduler"
+    repository: "openshift4/ose-cluster-capacity"
+    versions: ["4.12", "4.13", "4.14", "4.15"]
+  - component: "kube-scheduler"
+    repository: "openshift4/ose-cluster-capacity-rhel9"
+    versions: ["4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "kube-scheduler"
+    repository: "openshift4/ose-cluster-kube-scheduler-operator"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "kube-scheduler"
+    repository: "openshift4/ose-cluster-kube-scheduler-rhel9-operator"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "kube-scheduler"
+    repository: "openshift5/ose-cluster-capacity-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "kube-scheduler"
+    repository: "openshift5/ose-cluster-kube-scheduler-rhel9-operator"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "kube-storage-version-migrator"
+    repository: "openshift4/ose-cluster-kube-storage-version-migrator-rhel8-operator"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "kube-storage-version-migrator"
+    repository: "openshift4/ose-cluster-kube-storage-version-migrator-rhel9-operator"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "kube-storage-version-migrator"
+    repository: "openshift4/ose-kube-storage-version-migrator-rhel8"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "kube-storage-version-migrator"
+    repository: "openshift4/ose-kube-storage-version-migrator-rhel9"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "kube-storage-version-migrator"
+    repository: "openshift5/ose-cluster-kube-storage-version-migrator-rhel9-operator"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "kube-storage-version-migrator"
+    repository: "openshift5/ose-kube-storage-version-migrator-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Machine Config Operator"
+    repository: "openshift4/ose-machine-config-operator"
+    versions: ["4.12", "4.13", "4.14", "4.15"]
+  - component: "Machine Config Operator"
+    repository: "openshift4/ose-machine-config-rhel9-operator"
+    versions: ["4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Machine Config Operator"
+    repository: "openshift5/ose-machine-config-rhel9-operator"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Management Console"
+    repository: "openshift4/ose-console"
+    versions: ["4.12", "4.13", "4.14", "4.15"]
+  - component: "Management Console"
+    repository: "openshift4/ose-console-operator"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Management Console"
+    repository: "openshift4/ose-console-rhel9"
+    versions: ["4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Management Console"
+    repository: "openshift4/ose-console-rhel9-operator"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Management Console"
+    repository: "openshift5/ose-cluster-update-console-plugin-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Management Console"
+    repository: "openshift5/ose-console-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Management Console"
+    repository: "openshift5/ose-console-rhel9-operator"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "MicroShift"
+    repository: "openshift4/microshift-bootc-rhel10"
+    versions: ["4.22"]
+  - component: "MicroShift"
+    repository: "openshift4/microshift-bootc-rhel9"
+    versions: ["4.19", "4.20", "4.21", "4.22"]
+  - component: "MicroShift"
+    repository: "openshift5/microshift-bootc-rhel10"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "MicroShift"
+    repository: "openshift5/microshift-bootc-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Microshift / Networking"
+    repository: "openshift4/container-networking-plugins-microshift-rhel9"
+    versions: ["4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "MicroShift / Networking"
+    repository: "openshift4/ose-ovn-kubernetes-microshift-rhel8"
+    versions: ["4.12"]
+  - component: "MicroShift / Networking"
+    repository: "openshift4/ose-ovn-kubernetes-microshift-rhel9"
+    versions: ["4.13", "4.14", "4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Microshift / Networking"
+    repository: "openshift5/container-networking-plugins-microshift-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "MicroShift / Networking"
+    repository: "openshift5/ose-ovn-kubernetes-microshift-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Monitoring"
+    repository: "openshift4/kube-metrics-server-rhel8"
+    versions: ["4.15"]
+  - component: "Monitoring"
+    repository: "openshift4/kube-metrics-server-rhel9"
+    versions: ["4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Monitoring"
+    repository: "openshift4/ose-cluster-monitoring-operator"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Monitoring"
+    repository: "openshift4/ose-cluster-monitoring-rhel9-operator"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Monitoring"
+    repository: "openshift4/ose-configmap-reloader"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Monitoring"
+    repository: "openshift4/ose-configmap-reloader-rhel9"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Monitoring"
+    repository: "openshift4/ose-k8s-prometheus-adapter"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Monitoring"
+    repository: "openshift4/ose-k8s-prometheus-adapter-rhel9"
+    versions: ["4.15", "4.16"]
+  - component: "Monitoring"
+    repository: "openshift4/ose-kube-state-metrics"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Monitoring"
+    repository: "openshift4/ose-kube-state-metrics-rhel9"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Monitoring"
+    repository: "openshift4/ose-openshift-state-metrics-rhel8"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Monitoring"
+    repository: "openshift4/ose-openshift-state-metrics-rhel9"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Monitoring"
+    repository: "openshift4/ose-prom-label-proxy"
+    versions: ["4.12", "4.13", "4.14", "4.15"]
+  - component: "Monitoring"
+    repository: "openshift4/ose-prom-label-proxy-rhel9"
+    versions: ["4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Monitoring"
+    repository: "openshift4/ose-prometheus"
+    versions: ["4.12", "4.13", "4.14", "4.15"]
+  - component: "Monitoring"
+    repository: "openshift4/ose-prometheus-alertmanager"
+    versions: ["4.12", "4.13", "4.14", "4.15"]
+  - component: "Monitoring"
+    repository: "openshift4/ose-prometheus-alertmanager-rhel9"
+    versions: ["4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Monitoring"
+    repository: "openshift4/ose-prometheus-config-reloader"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Monitoring"
+    repository: "openshift4/ose-prometheus-config-reloader-rhel9"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Monitoring"
+    repository: "openshift4/ose-prometheus-node-exporter"
+    versions: ["4.12", "4.13", "4.14", "4.15"]
+  - component: "Monitoring"
+    repository: "openshift4/ose-prometheus-node-exporter-rhel9"
+    versions: ["4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Monitoring"
+    repository: "openshift4/ose-prometheus-operator"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Monitoring"
+    repository: "openshift4/ose-prometheus-operator-admission-webhook-rhel8"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Monitoring"
+    repository: "openshift4/ose-prometheus-operator-admission-webhook-rhel9"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Monitoring"
+    repository: "openshift4/ose-prometheus-rhel9"
+    versions: ["4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Monitoring"
+    repository: "openshift4/ose-prometheus-rhel9-operator"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Monitoring"
+    repository: "openshift4/ose-telemeter"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Monitoring"
+    repository: "openshift4/ose-telemeter-rhel9"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Monitoring"
+    repository: "openshift4/ose-thanos-rhel8"
+    versions: ["4.12", "4.13", "4.14", "4.15"]
+  - component: "Monitoring"
+    repository: "openshift4/ose-thanos-rhel9"
+    versions: ["4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Monitoring"
+    repository: "openshift5/kube-metrics-server-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Monitoring"
+    repository: "openshift5/ose-cluster-monitoring-rhel9-operator"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Monitoring"
+    repository: "openshift5/ose-configmap-reloader-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Monitoring"
+    repository: "openshift5/ose-kube-state-metrics-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Monitoring"
+    repository: "openshift5/ose-openshift-state-metrics-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Monitoring"
+    repository: "openshift5/ose-prom-label-proxy-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Monitoring"
+    repository: "openshift5/ose-prometheus-alertmanager-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Monitoring"
+    repository: "openshift5/ose-prometheus-config-reloader-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Monitoring"
+    repository: "openshift5/ose-prometheus-node-exporter-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Monitoring"
+    repository: "openshift5/ose-prometheus-operator-admission-webhook-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Monitoring"
+    repository: "openshift5/ose-prometheus-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Monitoring"
+    repository: "openshift5/ose-prometheus-rhel9-operator"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Monitoring"
+    repository: "openshift5/ose-telemeter-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Monitoring"
+    repository: "openshift5/ose-thanos-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Multi-Arch / IBM P and Z"
+    repository: "openshift4/ose-powervs-block-csi-driver-operator-rhel8"
+    versions: ["4.12", "4.13", "4.14", "4.15"]
+  - component: "Multi-Arch / IBM P and Z"
+    repository: "openshift4/ose-powervs-block-csi-driver-rhel8"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Multi-Arch / IBM P and Z"
+    repository: "openshift4/ose-powervs-block-csi-driver-rhel9"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Multi-Arch / IBM P and Z"
+    repository: "openshift4/ose-powervs-block-csi-driver-rhel9-operator"
+    versions: ["4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Multi-Arch / IBM P and Z"
+    repository: "openshift4/ose-powervs-cloud-controller-manager-rhel8"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Multi-Arch / IBM P and Z"
+    repository: "openshift4/ose-powervs-cloud-controller-manager-rhel9"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Multi-Arch / IBM P and Z"
+    repository: "openshift5/ose-powervs-block-csi-driver-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Multi-Arch / IBM P and Z"
+    repository: "openshift5/ose-powervs-block-csi-driver-rhel9-operator"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Multi-Arch / IBM P and Z"
+    repository: "openshift5/ose-powervs-cloud-controller-manager-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "must-gather"
+    repository: "openshift4/ose-support-log-gather-rhel9-operator"
+    versions: ["4.20", "4.21", "4.22"]
+  - component: "must-gather"
+    repository: "openshift5/ose-support-log-gather-rhel9-operator"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Networking / DNS"
+    repository: "openshift4/ose-cluster-dns-operator"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Networking / DNS"
+    repository: "openshift4/ose-cluster-dns-rhel9-operator"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Networking / DNS"
+    repository: "openshift4/ose-coredns"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Networking / DNS"
+    repository: "openshift4/ose-coredns-rhel9"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Networking / DNS"
+    repository: "openshift5/ose-cluster-dns-rhel9-operator"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Networking / DNS"
+    repository: "openshift5/ose-coredns-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Networking / DPU"
+    repository: "openshift4/ose-dpu-cni-rhel9"
+    versions: ["4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Networking / DPU"
+    repository: "openshift4/ose-dpu-daemon-rhel9"
+    versions: ["4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Networking / DPU"
+    repository: "openshift4/ose-dpu-intel-ipu-p4sdk-rhel9"
+    versions: ["4.19", "4.20", "4.21", "4.22"]
+  - component: "Networking / DPU"
+    repository: "openshift4/ose-dpu-intel-ipu-vsp-rhel9"
+    versions: ["4.19", "4.20", "4.21", "4.22"]
+  - component: "Networking / DPU"
+    repository: "openshift4/ose-dpu-intel-netsec-vsp-rhel9"
+    versions: ["4.21", "4.22"]
+  - component: "Networking / DPU"
+    repository: "openshift4/ose-dpu-marvell-cp-agent-rhel9"
+    versions: ["4.21", "4.22"]
+  - component: "Networking / DPU"
+    repository: "openshift4/ose-dpu-marvell-vsp-rhel9"
+    versions: ["4.21", "4.22"]
+  - component: "Networking / DPU"
+    repository: "openshift4/ose-dpu-network-resources-injector-rhel9"
+    versions: ["4.21", "4.22"]
+  - component: "Networking / DPU"
+    repository: "openshift4/ose-dpu-rhel9-operator"
+    versions: ["4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Networking / evpn-gateway-appliance"
+    repository: "openshift5/evpn-gateway-appliance-rhel10"
+    versions: ["5.1", "5.2"]
+  - component: "Networking / ingress-node-firewall"
+    repository: "openshift4/ingress-node-firewall-rhel9"
+    versions: ["4.14", "4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Networking / ingress-node-firewall"
+    repository: "openshift4/ingress-node-firewall-rhel9-operator"
+    versions: ["4.14", "4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Networking / ingress-node-firewall"
+    repository: "openshift5/ingress-node-firewall-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Networking / ingress-node-firewall"
+    repository: "openshift5/ingress-node-firewall-rhel9-operator"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Networking / kubernetes-nmstate-operator"
+    repository: "openshift4/kubernetes-nmstate-rhel8-operator"
+    versions: ["4.12", "4.13"]
+  - component: "Networking / kubernetes-nmstate-operator"
+    repository: "openshift4/kubernetes-nmstate-rhel9-operator"
+    versions: ["4.14", "4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Networking / kubernetes-nmstate-operator"
+    repository: "openshift4/ose-kubernetes-nmstate-handler-rhel8"
+    versions: ["4.12", "4.13"]
+  - component: "Networking / kubernetes-nmstate-operator"
+    repository: "openshift4/ose-kubernetes-nmstate-handler-rhel9"
+    versions: ["4.14", "4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Networking / kubernetes-nmstate-operator"
+    repository: "openshift5/kubernetes-nmstate-rhel9-operator"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Networking / kubernetes-nmstate-operator"
+    repository: "openshift5/ose-kubernetes-nmstate-handler-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Networking / kuryr"
+    repository: "openshift4/ose-kuryr-cni-rhel8"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Networking / kuryr"
+    repository: "openshift4/ose-kuryr-controller-rhel8"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Networking / Metal LB"
+    repository: "openshift4/frr-rhel8"
+    versions: ["4.12", "4.13"]
+  - component: "Networking / Metal LB"
+    repository: "openshift4/frr-rhel9"
+    versions: ["4.14", "4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Networking / Metal LB"
+    repository: "openshift4/metallb-rhel8"
+    versions: ["4.12", "4.13"]
+  - component: "Networking / Metal LB"
+    repository: "openshift4/metallb-rhel8-operator"
+    versions: ["4.12", "4.13"]
+  - component: "Networking / Metal LB"
+    repository: "openshift4/metallb-rhel9"
+    versions: ["4.14", "4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Networking / Metal LB"
+    repository: "openshift4/metallb-rhel9-operator"
+    versions: ["4.14", "4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Networking / Metal LB"
+    repository: "openshift5/frr-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Networking / Metal LB"
+    repository: "openshift5/metallb-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Networking / Metal LB"
+    repository: "openshift5/metallb-rhel9-operator"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Networking / multus"
+    repository: "openshift4/ose-container-networking-plugins-rhel8"
+    versions: ["4.12", "4.13", "4.14", "4.15"]
+  - component: "Networking / multus"
+    repository: "openshift4/ose-container-networking-plugins-rhel9"
+    versions: ["4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Networking / multus"
+    repository: "openshift4/ose-multus-admission-controller"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Networking / multus"
+    repository: "openshift4/ose-multus-admission-controller-rhel9"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Networking / multus"
+    repository: "openshift4/ose-multus-cni"
+    versions: ["4.12", "4.13", "4.14", "4.15"]
+  - component: "Networking / multus"
+    repository: "openshift4/ose-multus-cni-microshift-rhel9"
+    versions: ["4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Networking / multus"
+    repository: "openshift4/ose-multus-cni-rhel9"
+    versions: ["4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Networking / multus"
+    repository: "openshift4/ose-multus-networkpolicy-rhel8"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Networking / multus"
+    repository: "openshift4/ose-multus-networkpolicy-rhel9"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Networking / multus"
+    repository: "openshift4/ose-multus-route-override-cni-rhel8"
+    versions: ["4.12", "4.13", "4.14", "4.15"]
+  - component: "Networking / multus"
+    repository: "openshift4/ose-multus-route-override-cni-rhel9"
+    versions: ["4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Networking / multus"
+    repository: "openshift4/ose-multus-whereabouts-ipam-cni-rhel8"
+    versions: ["4.12", "4.13", "4.14", "4.15"]
+  - component: "Networking / multus"
+    repository: "openshift4/ose-multus-whereabouts-ipam-cni-rhel9"
+    versions: ["4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Networking / multus"
+    repository: "openshift4/ose-network-interface-bond-cni-rhel8"
+    versions: ["4.12", "4.13", "4.14", "4.15"]
+  - component: "Networking / multus"
+    repository: "openshift4/ose-network-interface-bond-cni-rhel9"
+    versions: ["4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Networking / multus"
+    repository: "openshift4/ose-network-metrics-daemon-rhel8"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Networking / multus"
+    repository: "openshift4/ose-network-metrics-daemon-rhel9"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Networking / multus"
+    repository: "openshift5/ose-container-networking-plugins-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Networking / multus"
+    repository: "openshift5/ose-multus-admission-controller-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Networking / multus"
+    repository: "openshift5/ose-multus-cni-microshift-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Networking / multus"
+    repository: "openshift5/ose-multus-cni-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Networking / multus"
+    repository: "openshift5/ose-multus-networkpolicy-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Networking / multus"
+    repository: "openshift5/ose-multus-route-override-cni-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Networking / multus"
+    repository: "openshift5/ose-multus-whereabouts-ipam-cni-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Networking / multus"
+    repository: "openshift5/ose-network-interface-bond-cni-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Networking / multus"
+    repository: "openshift5/ose-network-metrics-daemon-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Networking / network-tools"
+    repository: "openshift4/network-tools-rhel8"
+    versions: ["4.12", "4.13", "4.14", "4.15"]
+  - component: "Networking / network-tools"
+    repository: "openshift4/network-tools-rhel9"
+    versions: ["4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Networking / network-tools"
+    repository: "openshift5/network-tools-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Networking / networking-console-plugin"
+    repository: "openshift4/ose-networking-console-plugin-rhel9"
+    versions: ["4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Networking / networking-console-plugin"
+    repository: "openshift5/ose-networking-console-plugin-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Networking / nmstate-console-plugin"
+    repository: "openshift4/nmstate-console-plugin-rhel8"
+    versions: ["4.14", "4.15"]
+  - component: "Networking / nmstate-console-plugin"
+    repository: "openshift4/nmstate-console-plugin-rhel9"
+    versions: ["4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Networking / nmstate-console-plugin"
+    repository: "openshift5/nmstate-console-plugin-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Networking / On-Prem Host Networking"
+    repository: "openshift5/ose-kube-vip-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Networking / openshift-sdn"
+    repository: "openshift4/ose-cluster-network-operator"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Networking / openshift-sdn"
+    repository: "openshift4/ose-cluster-network-rhel9-operator"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Networking / openshift-sdn"
+    repository: "openshift4/ose-sdn-rhel8"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Networking / openshift-sdn"
+    repository: "openshift4/ose-sdn-rhel9"
+    versions: ["4.15", "4.16"]
+  - component: "Networking / openshift-sdn"
+    repository: "openshift5/ose-cluster-network-rhel9-operator"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Networking / ovn-kubernetes"
+    repository: "openshift4/cloud-network-config-controller-rhel8"
+    versions: ["4.12", "4.13", "4.14", "4.15"]
+  - component: "Networking / ovn-kubernetes"
+    repository: "openshift4/cloud-network-config-controller-rhel9"
+    versions: ["4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Networking / ovn-kubernetes"
+    repository: "openshift4/egress-router-cni-rhel8"
+    versions: ["4.12", "4.13", "4.14", "4.15"]
+  - component: "Networking / ovn-kubernetes"
+    repository: "openshift4/egress-router-cni-rhel9"
+    versions: ["4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Networking / ovn-kubernetes"
+    repository: "openshift4/ose-contour-rhel8"
+    versions: ["4.12"]
+  - component: "Networking / ovn-kubernetes"
+    repository: "openshift4/ose-ovn-kubernetes"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Networking / ovn-kubernetes"
+    repository: "openshift4/ose-ovn-kubernetes-rhel9"
+    versions: ["4.13", "4.14", "4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Networking / ovn-kubernetes"
+    repository: "openshift5/cloud-network-config-controller-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Networking / ovn-kubernetes"
+    repository: "openshift5/egress-router-cni-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Networking / ovn-kubernetes"
+    repository: "openshift5/ose-ovn-kubernetes-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Networking / ptp"
+    repository: "openshift4/ose-ptp"
+    versions: ["4.12", "4.13"]
+  - component: "Networking / ptp"
+    repository: "openshift4/ose-ptp-operator"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Networking / ptp"
+    repository: "openshift4/ose-ptp-rhel9"
+    versions: ["4.14", "4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Networking / ptp"
+    repository: "openshift4/ose-ptp-rhel9-operator"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Networking / ptp"
+    repository: "openshift4/ptp-must-gather-rhel8"
+    versions: ["4.12", "4.13", "4.14", "4.15"]
+  - component: "Networking / ptp"
+    repository: "openshift4/ptp-must-gather-rhel9"
+    versions: ["4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Networking / ptp"
+    repository: "openshift5/ose-ptp-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Networking / ptp"
+    repository: "openshift5/ose-ptp-rhel9-operator"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Networking / ptp"
+    repository: "openshift5/ptp-must-gather-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Networking / router"
+    repository: "openshift4/ose-cluster-ingress-operator"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Networking / router"
+    repository: "openshift4/ose-cluster-ingress-rhel9-operator"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Networking / router"
+    repository: "openshift4/ose-egress-router"
+    versions: ["4.12", "4.13", "4.14", "4.15"]
+  - component: "Networking / router"
+    repository: "openshift4/ose-egress-router-rhel9"
+    versions: ["4.16", "4.17", "4.18", "4.19"]
+  - component: "Networking / router"
+    repository: "openshift4/ose-haproxy-router"
+    versions: ["4.12", "4.13", "4.14", "4.15"]
+  - component: "Networking / router"
+    repository: "openshift4/ose-haproxy-router-rhel9"
+    versions: ["4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Networking / router"
+    repository: "openshift5/ose-cluster-ingress-rhel9-operator"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Networking / router"
+    repository: "openshift5/ose-haproxy-router-haproxy28-rhel9"
+    versions: ["5.0"]
+  - component: "Networking / router"
+    repository: "openshift5/ose-haproxy-router-haproxy32-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Networking / router"
+    repository: "openshift5/ose-haproxy-router-haproxy34-rhel10"
+    versions: ["5.1", "5.2"]
+  - component: "Networking / router"
+    repository: "openshift5/ose-haproxy-router-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Networking / runtime-cfg"
+    repository: "openshift4/ose-baremetal-runtimecfg-rhel8"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Networking / runtime-cfg"
+    repository: "openshift4/ose-baremetal-runtimecfg-rhel9"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Networking / runtime-cfg"
+    repository: "openshift5/ose-baremetal-runtimecfg-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Networking / SR-IOV"
+    repository: "openshift4/ose-sriov-cni"
+    versions: ["4.12"]
+  - component: "Networking / SR-IOV"
+    repository: "openshift4/ose-sriov-dp-admission-controller"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Networking / SR-IOV"
+    repository: "openshift4/ose-sriov-dp-admission-controller-rhel9"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Networking / SR-IOV"
+    repository: "openshift4/ose-sriov-infiniband-cni"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Networking / SR-IOV"
+    repository: "openshift4/ose-sriov-infiniband-cni-rhel9"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Networking / SR-IOV"
+    repository: "openshift4/ose-sriov-network-config-daemon"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Networking / SR-IOV"
+    repository: "openshift4/ose-sriov-network-config-daemon-rhel9"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Networking / SR-IOV"
+    repository: "openshift4/ose-sriov-network-device-plugin"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Networking / SR-IOV"
+    repository: "openshift4/ose-sriov-network-device-plugin-rhel9"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Networking / SR-IOV"
+    repository: "openshift4/ose-sriov-network-metrics-exporter-rhel9"
+    versions: ["4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Networking / SR-IOV"
+    repository: "openshift4/ose-sriov-network-operator"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Networking / SR-IOV"
+    repository: "openshift4/ose-sriov-network-rhel9-operator"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Networking / SR-IOV"
+    repository: "openshift4/ose-sriov-network-webhook"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Networking / SR-IOV"
+    repository: "openshift4/ose-sriov-network-webhook-rhel9"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Networking / SR-IOV"
+    repository: "openshift4/ose-sriov-rdma-cni-rhel9"
+    versions: ["4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Networking / SR-IOV"
+    repository: "openshift4/pf-status-relay-rhel9"
+    versions: ["4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Networking / SR-IOV"
+    repository: "openshift4/pf-status-relay-rhel9-operator"
+    versions: ["4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Networking / SR-IOV"
+    repository: "openshift4/rdma-cni-rhel9"
+    versions: ["4.17", "4.18"]
+  - component: "Networking / SR-IOV"
+    repository: "openshift4/sriov-cni-rhel9"
+    versions: ["4.13", "4.14", "4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Networking / SR-IOV"
+    repository: "openshift4/sriov-network-metrics-exporter-rhel9"
+    versions: ["4.16", "4.17", "4.18"]
+  - component: "Networking / SR-IOV"
+    repository: "openshift5/dra-driver-sriov-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Networking / SR-IOV"
+    repository: "openshift5/ose-sriov-dp-admission-controller-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Networking / SR-IOV"
+    repository: "openshift5/ose-sriov-infiniband-cni-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Networking / SR-IOV"
+    repository: "openshift5/ose-sriov-network-config-daemon-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Networking / SR-IOV"
+    repository: "openshift5/ose-sriov-network-device-plugin-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Networking / SR-IOV"
+    repository: "openshift5/ose-sriov-network-metrics-exporter-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Networking / SR-IOV"
+    repository: "openshift5/ose-sriov-network-rhel9-operator"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Networking / SR-IOV"
+    repository: "openshift5/ose-sriov-network-webhook-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Networking / SR-IOV"
+    repository: "openshift5/ose-sriov-rdma-cni-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Networking / SR-IOV"
+    repository: "openshift5/pf-status-relay-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Networking / SR-IOV"
+    repository: "openshift5/pf-status-relay-rhel9-operator"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Networking / SR-IOV"
+    repository: "openshift5/sriov-cni-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Node / CRI-O"
+    repository: "openshift4/ose-pod"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Node / CRI-O"
+    repository: "openshift4/ose-pod-rhel9"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Node / CRI-O"
+    repository: "openshift5/ose-pod-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Node Feature Discovery Operator"
+    repository: "openshift4/ose-cluster-nfd-operator"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Node Feature Discovery Operator"
+    repository: "openshift4/ose-cluster-nfd-rhel9-operator"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Node Feature Discovery Operator"
+    repository: "openshift4/ose-node-feature-discovery"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Node Feature Discovery Operator"
+    repository: "openshift4/ose-node-feature-discovery-rhel9"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Node Feature Discovery Operator"
+    repository: "openshift5/ose-cluster-nfd-rhel9-operator"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Node Feature Discovery Operator"
+    repository: "openshift5/ose-node-feature-discovery-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Node Tuning Operator"
+    repository: "openshift4/ose-cluster-node-tuning-operator"
+    versions: ["4.12", "4.14"]
+  - component: "Node Tuning Operator"
+    repository: "openshift4/ose-cluster-node-tuning-rhel9-operator"
+    versions: ["4.13", "4.14", "4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Node Tuning Operator"
+    repository: "openshift5/ose-cluster-node-tuning-rhel9-operator"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "oauth-apiserver"
+    repository: "openshift4/ose-oauth-apiserver-rhel8"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "oauth-apiserver"
+    repository: "openshift4/ose-oauth-apiserver-rhel9"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "oauth-apiserver"
+    repository: "openshift5/ose-oauth-apiserver-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Observability UI"
+    repository: "openshift4/ose-monitoring-plugin-rhel8"
+    versions: ["4.14", "4.15"]
+  - component: "Observability UI"
+    repository: "openshift4/ose-monitoring-plugin-rhel9"
+    versions: ["4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Observability UI"
+    repository: "openshift5/ose-monitoring-plugin-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "oc"
+    repository: "openshift4/ose-cli"
+    versions: ["4.12", "4.13", "4.14", "4.15"]
+  - component: "oc"
+    repository: "openshift4/ose-cli-artifacts"
+    versions: ["4.12", "4.13", "4.14", "4.15"]
+  - component: "oc"
+    repository: "openshift4/ose-cli-artifacts-rhel9"
+    versions: ["4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "oc"
+    repository: "openshift4/ose-cli-rhel9"
+    versions: ["4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "oc"
+    repository: "openshift4/ose-deployer"
+    versions: ["4.12", "4.13", "4.14", "4.15"]
+  - component: "oc"
+    repository: "openshift4/ose-deployer-rhel9"
+    versions: ["4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "oc"
+    repository: "openshift4/ose-must-gather"
+    versions: ["4.12", "4.13", "4.14", "4.15"]
+  - component: "oc"
+    repository: "openshift4/ose-must-gather-rhel9"
+    versions: ["4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "oc"
+    repository: "openshift4/ose-tools-rhel8"
+    versions: ["4.12", "4.13", "4.14", "4.15"]
+  - component: "oc"
+    repository: "openshift4/ose-tools-rhel9"
+    versions: ["4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "oc"
+    repository: "openshift5/ose-cli-artifacts-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "oc"
+    repository: "openshift5/ose-cli-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "oc"
+    repository: "openshift5/ose-deployer-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "oc"
+    repository: "openshift5/ose-must-gather-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "oc"
+    repository: "openshift5/ose-tools-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "oc / cluster-compare"
+    repository: "openshift4/kube-compare-artifacts-rhel9"
+    versions: ["4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "oc / cluster-compare"
+    repository: "openshift5/kube-compare-artifacts-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "oc-mirror"
+    repository: "openshift4/oc-mirror-plugin-rhel8"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "oc-mirror"
+    repository: "openshift4/oc-mirror-plugin-rhel9"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "OLM"
+    repository: "openshift4/ose-cluster-olm-operator-rhel8"
+    versions: ["4.14", "4.15"]
+  - component: "OLM"
+    repository: "openshift4/ose-cluster-olm-rhel9-operator"
+    versions: ["4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "OLM"
+    repository: "openshift4/ose-cluster-platform-operators-manager-rhel8"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "OLM"
+    repository: "openshift4/ose-cluster-platform-operators-manager-rhel9"
+    versions: ["4.15"]
+  - component: "OLM"
+    repository: "openshift4/ose-olm-operator-controller-rhel8"
+    versions: ["4.14", "4.15"]
+  - component: "OLM"
+    repository: "openshift4/ose-olm-operator-controller-rhel9"
+    versions: ["4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "OLM"
+    repository: "openshift4/ose-olm-rukpak-rhel8"
+    versions: ["4.12", "4.13", "4.14", "4.15"]
+  - component: "OLM"
+    repository: "openshift4/ose-olm-rukpak-rhel9"
+    versions: ["4.16"]
+  - component: "OLM"
+    repository: "openshift4/ose-operator-framework-tools-rhel9"
+    versions: ["4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "OLM"
+    repository: "openshift4/ose-operator-lifecycle-manager"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "OLM"
+    repository: "openshift4/ose-operator-lifecycle-manager-rhel9"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "OLM"
+    repository: "openshift5/ose-cluster-olm-rhel9-operator"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "OLM"
+    repository: "openshift5/ose-olm-operator-controller-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "OLM"
+    repository: "openshift5/ose-operator-framework-tools-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "OLM"
+    repository: "openshift5/ose-operator-lifecycle-manager-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "OLM / Registry"
+    repository: "openshift4/ose-olm-catalogd-rhel8"
+    versions: ["4.14", "4.15"]
+  - component: "OLM / Registry"
+    repository: "openshift4/ose-olm-catalogd-rhel9"
+    versions: ["4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "OLM / Registry"
+    repository: "openshift4/ose-operator-marketplace"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "OLM / Registry"
+    repository: "openshift4/ose-operator-marketplace-rhel9"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "OLM / Registry"
+    repository: "openshift4/ose-operator-registry"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "OLM / Registry"
+    repository: "openshift4/ose-operator-registry-rhel9"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "OLM / Registry"
+    repository: "openshift5/ose-olm-catalogd-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "OLM / Registry"
+    repository: "openshift5/ose-operator-marketplace-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "OLM / Registry"
+    repository: "openshift5/ose-operator-registry-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "openshift-apiserver"
+    repository: "openshift4/ose-apiserver-network-proxy-rhel8"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "openshift-apiserver"
+    repository: "openshift4/ose-apiserver-network-proxy-rhel9"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "openshift-apiserver"
+    repository: "openshift4/ose-cluster-openshift-apiserver-operator"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "openshift-apiserver"
+    repository: "openshift4/ose-cluster-openshift-apiserver-rhel9-operator"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "openshift-apiserver"
+    repository: "openshift4/ose-openshift-apiserver-rhel8"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "openshift-apiserver"
+    repository: "openshift4/ose-openshift-apiserver-rhel9"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "openshift-apiserver"
+    repository: "openshift5/ose-apiserver-network-proxy-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "openshift-apiserver"
+    repository: "openshift5/ose-cluster-openshift-apiserver-rhel9-operator"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "openshift-apiserver"
+    repository: "openshift5/ose-openshift-apiserver-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "openshift-controller-manager / controller-manager"
+    repository: "openshift4/ose-cluster-openshift-controller-manager-operator"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "openshift-controller-manager / controller-manager"
+    repository: "openshift4/ose-cluster-openshift-controller-manager-rhel9-operator"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "openshift-controller-manager / controller-manager"
+    repository: "openshift4/ose-openshift-controller-manager-rhel8"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "openshift-controller-manager / controller-manager"
+    repository: "openshift4/ose-openshift-controller-manager-rhel9"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "openshift-controller-manager / controller-manager"
+    repository: "openshift5/ose-cluster-openshift-controller-manager-rhel9-operator"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "openshift-controller-manager / controller-manager"
+    repository: "openshift5/ose-openshift-controller-manager-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "openshift4/ose-block-copyfail-rhel9"
+    repository: "openshift4/ose-block-copyfail-rhel9"
+    versions: ["4.21"]
+  - component: "openshift5/driver-toolkit-nv-rhel10"
+    repository: "openshift5/driver-toolkit-nv-rhel10"
+    versions: ["5.0"]
+  - component: "openshift5/ose-rhel-coreos-extensions-rhel10"
+    repository: "openshift5/ose-rhel-coreos-extensions-rhel10"
+    versions: ["5.1"]
+  - component: "openshift5/ose-rhel-coreos-extensions-rhel9"
+    repository: "openshift5/ose-rhel-coreos-extensions-rhel9"
+    versions: ["5.1"]
+  - component: "openshift5/ose-rhel-coreos-rhel10"
+    repository: "openshift5/ose-rhel-coreos-rhel10"
+    versions: ["5.1"]
+  - component: "openshift5/ose-rhel-coreos-rhel9"
+    repository: "openshift5/ose-rhel-coreos-rhel9"
+    versions: ["5.1"]
+  - component: "Operator SDK"
+    repository: "openshift4/ose-ansible-operator"
+    versions: ["4.12", "4.13", "4.14", "4.15"]
+  - component: "Operator SDK"
+    repository: "openshift4/ose-ansible-rhel9-operator"
+    versions: ["4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Operator SDK"
+    repository: "openshift4/ose-helm-operator"
+    versions: ["4.12", "4.13", "4.14", "4.15"]
+  - component: "Operator SDK"
+    repository: "openshift4/ose-helm-rhel9-operator"
+    versions: ["4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Operator SDK"
+    repository: "openshift4/ose-operator-sdk-rhel8"
+    versions: ["4.12", "4.13", "4.14", "4.15"]
+  - component: "Operator SDK"
+    repository: "openshift4/ose-operator-sdk-rhel9"
+    versions: ["4.16", "4.17", "4.18"]
+  - component: "Operator SDK"
+    repository: "openshift5/ose-ansible-rhel9-operator"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Operator SDK"
+    repository: "openshift5/ose-helm-rhel9-operator"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Pod Autoscaler"
+    repository: "openshift4/ose-vertical-pod-autoscaler-rhel8"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Pod Autoscaler"
+    repository: "openshift4/ose-vertical-pod-autoscaler-rhel8-operator"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Pod Autoscaler"
+    repository: "openshift4/ose-vertical-pod-autoscaler-rhel9"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Pod Autoscaler"
+    repository: "openshift4/ose-vertical-pod-autoscaler-rhel9-operator"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Pod Autoscaler"
+    repository: "openshift5/ose-vertical-pod-autoscaler-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Pod Autoscaler"
+    repository: "openshift5/ose-vertical-pod-autoscaler-rhel9-operator"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Release"
+    repository: "openshift4/ose-cluster-update-keys"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Release"
+    repository: "openshift4/ose-cluster-update-keys-rhel9"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Release"
+    repository: "openshift4/ose-egress-dns-proxy"
+    versions: ["4.12", "4.13", "4.14", "4.15"]
+  - component: "Release"
+    repository: "openshift4/ose-egress-dns-proxy-rhel9"
+    versions: ["4.16", "4.17", "4.18", "4.19"]
+  - component: "Release"
+    repository: "openshift4/ose-egress-http-proxy"
+    versions: ["4.12", "4.13", "4.14", "4.15"]
+  - component: "Release"
+    repository: "openshift4/ose-egress-http-proxy-rhel9"
+    versions: ["4.16", "4.17", "4.18", "4.19"]
+  - component: "Release"
+    repository: "openshift4/ose-keepalived-ipfailover"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Release"
+    repository: "openshift4/ose-keepalived-ipfailover-rhel9"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Release"
+    repository: "openshift5/ose-cluster-update-keys-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Release"
+    repository: "openshift5/ose-keepalived-ipfailover-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "route-controller-manager"
+    repository: "openshift4/openshift-route-controller-manager-rhel8"
+    versions: ["4.12", "4.13", "4.14", "4.15"]
+  - component: "route-controller-manager"
+    repository: "openshift4/openshift-route-controller-manager-rhel9"
+    versions: ["4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "route-controller-manager"
+    repository: "openshift5/openshift-route-controller-manager-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Samples Operator"
+    repository: "openshift4/ose-cluster-samples-operator"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Samples Operator"
+    repository: "openshift4/ose-cluster-samples-rhel9-operator"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Samples Operator"
+    repository: "openshift5/ose-cluster-samples-rhel9-operator"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Secrets Store CSI driver"
+    repository: "openshift4/ose-secrets-store-csi-driver-rhel8"
+    versions: ["4.14", "4.15"]
+  - component: "Secrets Store CSI driver"
+    repository: "openshift4/ose-secrets-store-csi-driver-rhel8-operator"
+    versions: ["4.14", "4.15"]
+  - component: "Secrets Store CSI driver"
+    repository: "openshift4/ose-secrets-store-csi-driver-rhel9"
+    versions: ["4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Secrets Store CSI driver"
+    repository: "openshift4/ose-secrets-store-csi-driver-rhel9-operator"
+    versions: ["4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Secrets Store CSI driver"
+    repository: "openshift4/ose-secrets-store-csi-mustgather-rhel8"
+    versions: ["4.14", "4.15"]
+  - component: "Secrets Store CSI driver"
+    repository: "openshift4/ose-secrets-store-csi-mustgather-rhel9"
+    versions: ["4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Secrets Store CSI driver"
+    repository: "openshift5/ose-secrets-store-csi-driver-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Secrets Store CSI driver"
+    repository: "openshift5/ose-secrets-store-csi-driver-rhel9-operator"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Secrets Store CSI driver"
+    repository: "openshift5/ose-secrets-store-csi-mustgather-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "service-ca"
+    repository: "openshift4/ose-service-ca-operator"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "service-ca"
+    repository: "openshift4/ose-service-ca-rhel9-operator"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "service-ca"
+    repository: "openshift5/ose-service-ca-rhel9-operator"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Storage"
+    repository: "openshift4/ose-aws-ebs-csi-driver-rhel8"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Storage"
+    repository: "openshift4/ose-aws-ebs-csi-driver-rhel8-operator"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Storage"
+    repository: "openshift4/ose-aws-ebs-csi-driver-rhel9"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Storage"
+    repository: "openshift4/ose-aws-ebs-csi-driver-rhel9-operator"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Storage"
+    repository: "openshift4/ose-aws-efs-csi-driver-container-rhel8"
+    versions: ["4.12", "4.13", "4.14", "4.15"]
+  - component: "Storage"
+    repository: "openshift4/ose-aws-efs-csi-driver-container-rhel9"
+    versions: ["4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Storage"
+    repository: "openshift4/ose-aws-efs-csi-driver-rhel8-operator"
+    versions: ["4.12", "4.13", "4.14", "4.15"]
+  - component: "Storage"
+    repository: "openshift4/ose-aws-efs-csi-driver-rhel9-operator"
+    versions: ["4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Storage"
+    repository: "openshift4/ose-cluster-storage-operator"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Storage"
+    repository: "openshift4/ose-cluster-storage-rhel9-operator"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Storage"
+    repository: "openshift4/ose-csi-external-attacher"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Storage"
+    repository: "openshift4/ose-csi-external-attacher-rhel8"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Storage"
+    repository: "openshift4/ose-csi-external-attacher-rhel9"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Storage"
+    repository: "openshift4/ose-csi-external-provisioner"
+    versions: ["4.12", "4.13", "4.14", "4.15"]
+  - component: "Storage"
+    repository: "openshift4/ose-csi-external-provisioner-rhel8"
+    versions: ["4.12", "4.13", "4.14", "4.15"]
+  - component: "Storage"
+    repository: "openshift4/ose-csi-external-provisioner-rhel9"
+    versions: ["4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Storage"
+    repository: "openshift4/ose-csi-external-resizer"
+    versions: ["4.12", "4.13", "4.14", "4.15"]
+  - component: "Storage"
+    repository: "openshift4/ose-csi-external-resizer-rhel8"
+    versions: ["4.12", "4.13", "4.14", "4.15"]
+  - component: "Storage"
+    repository: "openshift4/ose-csi-external-resizer-rhel9"
+    versions: ["4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Storage"
+    repository: "openshift4/ose-csi-external-snapshotter"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Storage"
+    repository: "openshift4/ose-csi-external-snapshotter-rhel8"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Storage"
+    repository: "openshift4/ose-csi-external-snapshotter-rhel9"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Storage"
+    repository: "openshift4/ose-csi-livenessprobe"
+    versions: ["4.12", "4.13", "4.14", "4.15"]
+  - component: "Storage"
+    repository: "openshift4/ose-csi-livenessprobe-rhel8"
+    versions: ["4.12", "4.13", "4.14", "4.15"]
+  - component: "Storage"
+    repository: "openshift4/ose-csi-livenessprobe-rhel9"
+    versions: ["4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Storage"
+    repository: "openshift4/ose-csi-node-driver-registrar"
+    versions: ["4.12", "4.13", "4.14", "4.15"]
+  - component: "Storage"
+    repository: "openshift4/ose-csi-node-driver-registrar-rhel8"
+    versions: ["4.12", "4.13", "4.14", "4.15"]
+  - component: "Storage"
+    repository: "openshift4/ose-csi-node-driver-registrar-rhel9"
+    versions: ["4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Storage"
+    repository: "openshift4/ose-csi-snapshot-controller"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Storage"
+    repository: "openshift4/ose-csi-snapshot-controller-rhel8"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Storage"
+    repository: "openshift4/ose-csi-snapshot-controller-rhel9"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Storage"
+    repository: "openshift4/ose-csi-snapshot-validation-webhook-rhel8"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Storage"
+    repository: "openshift4/ose-csi-snapshot-validation-webhook-rhel9"
+    versions: ["4.15", "4.16", "4.17", "4.18"]
+  - component: "Storage"
+    repository: "openshift4/ose-gcp-filestore-csi-driver-rhel8"
+    versions: ["4.12", "4.13", "4.14", "4.15"]
+  - component: "Storage"
+    repository: "openshift4/ose-gcp-filestore-csi-driver-rhel9"
+    versions: ["4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Storage"
+    repository: "openshift4/ose-openstack-cinder-csi-driver-rhel8-operator"
+    versions: ["4.12", "4.13", "4.14", "4.15"]
+  - component: "Storage"
+    repository: "openshift4/ose-openstack-cinder-csi-driver-rhel9-operator"
+    versions: ["4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Storage"
+    repository: "openshift4/ose-smb-csi-driver-rhel9"
+    versions: ["4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Storage"
+    repository: "openshift4/ose-smb-csi-driver-rhel9-operator"
+    versions: ["4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Storage"
+    repository: "openshift5/ose-aws-ebs-csi-driver-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Storage"
+    repository: "openshift5/ose-aws-ebs-csi-driver-rhel9-operator"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Storage"
+    repository: "openshift5/ose-aws-efs-csi-driver-container-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Storage"
+    repository: "openshift5/ose-aws-efs-csi-driver-rhel9-operator"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Storage"
+    repository: "openshift5/ose-cluster-storage-rhel9-operator"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Storage"
+    repository: "openshift5/ose-csi-external-attacher-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Storage"
+    repository: "openshift5/ose-csi-external-provisioner-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Storage"
+    repository: "openshift5/ose-csi-external-resizer-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Storage"
+    repository: "openshift5/ose-csi-external-snapshotter-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Storage"
+    repository: "openshift5/ose-csi-livenessprobe-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Storage"
+    repository: "openshift5/ose-csi-node-driver-registrar-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Storage"
+    repository: "openshift5/ose-csi-snapshot-controller-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Storage"
+    repository: "openshift5/ose-csi-volume-device-exporter-rhel9"
+    versions: ["5.1", "5.2"]
+  - component: "Storage"
+    repository: "openshift5/ose-gcp-filestore-csi-driver-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Storage"
+    repository: "openshift5/ose-openstack-cinder-csi-driver-rhel9-operator"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Storage"
+    repository: "openshift5/ose-smb-csi-driver-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Storage"
+    repository: "openshift5/ose-smb-csi-driver-rhel9-operator"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Storage / Kubernetes External Components"
+    repository: "openshift4/ose-alibaba-cloud-csi-driver-container-rhel8"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Storage / Kubernetes External Components"
+    repository: "openshift4/ose-alibaba-cloud-csi-driver-container-rhel9"
+    versions: ["4.15"]
+  - component: "Storage / Kubernetes External Components"
+    repository: "openshift4/ose-azure-disk-csi-driver-rhel8"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Storage / Kubernetes External Components"
+    repository: "openshift4/ose-azure-disk-csi-driver-rhel9"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Storage / Kubernetes External Components"
+    repository: "openshift4/ose-azure-file-csi-driver-rhel8"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Storage / Kubernetes External Components"
+    repository: "openshift4/ose-azure-file-csi-driver-rhel9"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Storage / Kubernetes External Components"
+    repository: "openshift4/ose-csi-external-snapshot-metadata-rhel9"
+    versions: ["4.20", "4.21", "4.22"]
+  - component: "Storage / Kubernetes External Components"
+    repository: "openshift4/ose-gcp-pd-csi-driver-rhel8"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Storage / Kubernetes External Components"
+    repository: "openshift4/ose-gcp-pd-csi-driver-rhel9"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Storage / Kubernetes External Components"
+    repository: "openshift4/ose-ibm-vpc-block-csi-driver-rhel8"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Storage / Kubernetes External Components"
+    repository: "openshift4/ose-ibm-vpc-block-csi-driver-rhel9"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Storage / Kubernetes External Components"
+    repository: "openshift4/ose-ibm-vpc-node-label-updater-rhel8"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Storage / Kubernetes External Components"
+    repository: "openshift4/ose-ibm-vpc-node-label-updater-rhel9"
+    versions: ["4.15"]
+  - component: "Storage / Kubernetes External Components"
+    repository: "openshift4/ose-vmware-vsphere-csi-driver-rhel8"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Storage / Kubernetes External Components"
+    repository: "openshift4/ose-vmware-vsphere-csi-driver-rhel9"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Storage / Kubernetes External Components"
+    repository: "openshift4/ose-vsphere-csi-driver-rhel8"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Storage / Kubernetes External Components"
+    repository: "openshift4/ose-vsphere-csi-driver-rhel9"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Storage / Kubernetes External Components"
+    repository: "openshift4/ose-vsphere-csi-driver-syncer-rhel8"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Storage / Kubernetes External Components"
+    repository: "openshift4/ose-vsphere-csi-driver-syncer-rhel9"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Storage / Kubernetes External Components"
+    repository: "openshift4/volume-data-source-validator-rhel9"
+    versions: ["4.20", "4.21", "4.22"]
+  - component: "Storage / Kubernetes External Components"
+    repository: "openshift5/ose-azure-disk-csi-driver-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Storage / Kubernetes External Components"
+    repository: "openshift5/ose-azure-file-csi-driver-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Storage / Kubernetes External Components"
+    repository: "openshift5/ose-csi-external-snapshot-metadata-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Storage / Kubernetes External Components"
+    repository: "openshift5/ose-gcp-pd-csi-driver-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Storage / Kubernetes External Components"
+    repository: "openshift5/ose-ibm-vpc-block-csi-driver-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Storage / Kubernetes External Components"
+    repository: "openshift5/ose-vmware-vsphere-csi-driver-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Storage / Kubernetes External Components"
+    repository: "openshift5/ose-vsphere-csi-driver-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Storage / Kubernetes External Components"
+    repository: "openshift5/ose-vsphere-csi-driver-syncer-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Storage / Kubernetes External Components"
+    repository: "openshift5/volume-data-source-validator-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Storage / Local Storage Operator"
+    repository: "openshift4/ose-local-storage-diskmaker-rhel9"
+    versions: ["4.12", "4.13", "4.14", "4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Storage / Local Storage Operator"
+    repository: "openshift4/ose-local-storage-mustgather-rhel9"
+    versions: ["4.12", "4.13", "4.14", "4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Storage / Local Storage Operator"
+    repository: "openshift4/ose-local-storage-rhel9-operator"
+    versions: ["4.12", "4.13", "4.14", "4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Storage / Local Storage Operator"
+    repository: "openshift5/ose-local-storage-diskmaker-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Storage / Local Storage Operator"
+    repository: "openshift5/ose-local-storage-mustgather-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Storage / Local Storage Operator"
+    repository: "openshift5/ose-local-storage-rhel9-operator"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Storage / Operators"
+    repository: "openshift4/ose-alibaba-disk-csi-driver-operator-container-rhel8"
+    versions: ["4.12", "4.13", "4.14", "4.15"]
+  - component: "Storage / Operators"
+    repository: "openshift4/ose-azure-disk-csi-driver-rhel8-operator"
+    versions: ["4.12", "4.13", "4.14", "4.15"]
+  - component: "Storage / Operators"
+    repository: "openshift4/ose-azure-disk-csi-driver-rhel9-operator"
+    versions: ["4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Storage / Operators"
+    repository: "openshift4/ose-azure-file-csi-driver-operator-rhel8"
+    versions: ["4.12", "4.13", "4.14", "4.15"]
+  - component: "Storage / Operators"
+    repository: "openshift4/ose-azure-file-csi-driver-operator-rhel9"
+    versions: ["4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Storage / Operators"
+    repository: "openshift4/ose-cluster-csi-snapshot-controller-rhel8-operator"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Storage / Operators"
+    repository: "openshift4/ose-cluster-csi-snapshot-controller-rhel9-operator"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Storage / Operators"
+    repository: "openshift4/ose-gcp-filestore-csi-driver-rhel8-operator"
+    versions: ["4.12", "4.13", "4.14", "4.15"]
+  - component: "Storage / Operators"
+    repository: "openshift4/ose-gcp-filestore-csi-driver-rhel9-operator"
+    versions: ["4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Storage / Operators"
+    repository: "openshift4/ose-gcp-pd-csi-driver-operator-rhel8"
+    versions: ["4.12", "4.13", "4.14", "4.15"]
+  - component: "Storage / Operators"
+    repository: "openshift4/ose-gcp-pd-csi-driver-operator-rhel9"
+    versions: ["4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Storage / Operators"
+    repository: "openshift4/ose-ibm-vpc-block-csi-driver-operator-rhel8"
+    versions: ["4.12", "4.13", "4.14", "4.15"]
+  - component: "Storage / Operators"
+    repository: "openshift4/ose-ibm-vpc-block-csi-driver-rhel9-operator"
+    versions: ["4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Storage / Operators"
+    repository: "openshift4/ose-vmware-vsphere-csi-driver-operator-rhel8"
+    versions: ["4.12", "4.13", "4.14", "4.15"]
+  - component: "Storage / Operators"
+    repository: "openshift4/ose-vmware-vsphere-csi-driver-rhel9-operator"
+    versions: ["4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Storage / Operators"
+    repository: "openshift4/ose-vsphere-csi-driver-operator-rhel8"
+    versions: ["4.12", "4.13", "4.14", "4.15"]
+  - component: "Storage / Operators"
+    repository: "openshift4/ose-vsphere-csi-driver-rhel9-operator"
+    versions: ["4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Storage / Operators"
+    repository: "openshift4/ose-vsphere-problem-detector-rhel8"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Storage / Operators"
+    repository: "openshift4/ose-vsphere-problem-detector-rhel9"
+    versions: ["4.15", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Storage / Operators"
+    repository: "openshift5/ose-azure-disk-csi-driver-rhel9-operator"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Storage / Operators"
+    repository: "openshift5/ose-azure-file-csi-driver-operator-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Storage / Operators"
+    repository: "openshift5/ose-cluster-csi-snapshot-controller-rhel9-operator"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Storage / Operators"
+    repository: "openshift5/ose-gcp-filestore-csi-driver-rhel9-operator"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Storage / Operators"
+    repository: "openshift5/ose-gcp-pd-csi-driver-operator-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Storage / Operators"
+    repository: "openshift5/ose-ibm-vpc-block-csi-driver-rhel9-operator"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Storage / Operators"
+    repository: "openshift5/ose-vmware-vsphere-csi-driver-rhel9-operator"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Storage / Operators"
+    repository: "openshift5/ose-vsphere-csi-driver-rhel9-operator"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Storage / Operators"
+    repository: "openshift5/ose-vsphere-problem-detector-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  - component: "Storage / oVirt CSI Driver"
+    repository: "openshift4/ovirt-csi-driver-rhel8"
+    versions: ["4.12", "4.13"]
+  - component: "Storage / oVirt CSI Driver"
+    repository: "openshift4/ovirt-csi-driver-rhel8-operator"
+    versions: ["4.12", "4.13"]
+  - component: "Storage / Shared Resource CSI Driver"
+    repository: "openshift4/ose-csi-driver-shared-resource-mustgather-rhel8"
+    versions: ["4.12", "4.13", "4.14", "4.15"]
+  - component: "Storage / Shared Resource CSI Driver"
+    repository: "openshift4/ose-csi-driver-shared-resource-mustgather-rhel9"
+    versions: ["4.16", "4.17"]
+  - component: "Storage / Shared Resource CSI Driver"
+    repository: "openshift4/ose-csi-driver-shared-resource-operator-rhel8"
+    versions: ["4.12", "4.13", "4.14", "4.15"]
+  - component: "Storage / Shared Resource CSI Driver"
+    repository: "openshift4/ose-csi-driver-shared-resource-rhel8"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Storage / Shared Resource CSI Driver"
+    repository: "openshift4/ose-csi-driver-shared-resource-rhel9"
+    versions: ["4.15", "4.16", "4.17"]
+  - component: "Storage / Shared Resource CSI Driver"
+    repository: "openshift4/ose-csi-driver-shared-resource-rhel9-operator"
+    versions: ["4.16", "4.17"]
+  - component: "Storage / Shared Resource CSI Driver"
+    repository: "openshift4/ose-csi-driver-shared-resource-webhook-rhel8"
+    versions: ["4.12", "4.13", "4.14"]
+  - component: "Storage / Shared Resource CSI Driver"
+    repository: "openshift4/ose-csi-driver-shared-resource-webhook-rhel9"
+    versions: ["4.15", "4.16", "4.17"]
+  - component: "Test Framework"
+    repository: "openshift4/ose-tests"
+    versions: ["4.12", "4.13", "4.14", "4.15"]
+  - component: "Test Framework"
+    repository: "openshift4/ose-tests-rhel9"
+    versions: ["4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Test Framework"
+    repository: "openshift5/ose-tests-rhel9"
+    versions: ["5.0", "5.1", "5.2"]
+  # Topology Aware Lifecycle Manager. File-based catalog: topology-aware-lifecycle-manager-fbc.
+  - component: "Topology Aware Lifecycle Manager / TALM Operator"
+    repository: "openshift4/topology-aware-lifecycle-manager-rhel9-operator"
+    versions: ["4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Topology Aware Lifecycle Manager / TALM Aztp"
+    repository: "openshift4/topology-aware-lifecycle-manager-aztp-rhel9"
+    versions: ["4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Topology Aware Lifecycle Manager / TALM Precache"
+    repository: "openshift4/topology-aware-lifecycle-manager-precache-rhel9"
+    versions: ["4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Topology Aware Lifecycle Manager / TALM Recovery"
+    repository: "openshift4/topology-aware-lifecycle-manager-recovery-rhel9"
+    versions: ["4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Topology Aware Lifecycle Manager / TALM Operator"
+    repository: "openshift4/topology-aware-lifecycle-manager-rhel8-operator"
+    versions: ["4.12", "4.14"]
+  - component: "Topology Aware Lifecycle Manager / TALM Precache"
+    repository: "openshift4/topology-aware-lifecycle-manager-precache-rhel8"
+    versions: ["4.12", "4.14"]
+  - component: "Topology Aware Lifecycle Manager / TALM Recovery"
+    repository: "openshift4/topology-aware-lifecycle-manager-recovery-rhel8"
+    versions: ["4.12", "4.14"]
+  # ZTP Site Generate.
+  - component: "ZTP Site Generate"
+    repository: "openshift4/ztp-site-generate-rhel8"
+    versions: ["4.12", "4.14", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  # O-Cloud Manager. File-based catalog: o-cloud-manager-fbc.
+  - component: "O-Cloud Manager"
+    repository: "openshift4/o-cloud-manager-rhel9-operator"
+    versions: ["4.20", "4.21", "4.22"]
+  # Lifecycle Agent. File-based catalog: lifecycle-agent-fbc.
+  - component: "Lifecycle Agent / Recert"
+    repository: "openshift4/recert-rhel9"
+    versions: ["4.14", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "Lifecycle Agent / LCA Operator"
+    repository: "openshift4/lifecycle-agent-rhel9-operator"
+    versions: ["4.14", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  # Telco Core RDS.
+  - component: "Telco Core RDS"
+    repository: "openshift4/openshift-telco-core-rds-rhel9"
+    versions: ["4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  # CNF Tests.
+  - component: "CNF Tests"
+    repository: "openshift4/cnf-tests-rhel9"
+    versions: ["4.19", "4.20", "4.21", "4.22"]
+  - component: "CNF Tests"
+    repository: "openshift4/cnf-tests-rhel8"
+    versions: ["4.12", "4.14", "4.16", "4.17", "4.18"]
+  # NROP. File-based catalog: numaresources-operator-fbc.
+  - component: "NROP / Numa Resources Operator"
+    repository: "openshift4/numaresources-rhel9-operator"
+    versions: ["4.14", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "NROP / Numa Resources Operator"
+    repository: "openshift4/numaresources-rhel8-operator"
+    versions: ["4.12"]
+  - component: "NROP / Numa Resources Must Gather"
+    repository: "openshift4/numaresources-must-gather-rhel9"
+    versions: ["4.14", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "NROP / Node Resource Topology Scheduler"
+    repository: "openshift4/noderesourcetopology-scheduler-rhel9"
+    versions: ["4.14", "4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22"]
+  - component: "NROP / Node Resource Topology Scheduler"
+    repository: "openshift4/noderesourcetopology-scheduler-container-rhel8"
+    versions: ["4.12"]

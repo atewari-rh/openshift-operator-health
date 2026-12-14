@@ -10,13 +10,9 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-DEST = Path(__file__).resolve().parent / "watchlist.json"
-CANDIDATES = (
-    Path(__file__).resolve().parents[1]
-    / "ACM/skills/image-health-monitor/containers-to-scan.yaml",
-    Path(__file__).resolve().parents[1]
-    / "ACM/skills/.claude/skills/image-health-monitor/containers-to-scan.yaml",
-)
+ROOT = Path(__file__).resolve().parent
+SOURCE = ROOT / "containers-to-scan.yaml"
+DEST = ROOT / "watchlist.json"
 DEFAULT_REGISTRY = "registry.access.redhat.com"
 
 
@@ -74,10 +70,9 @@ def load_watch_list(path: Path) -> dict:
 
 
 def main() -> None:
-    source = next((path for path in CANDIDATES if path.is_file()), None)
-    if source is None:
-        raise SystemExit("containers-to-scan.yaml was not found next to this repo")
-    payload = load_watch_list(source)
+    if not SOURCE.is_file():
+        raise SystemExit(f"{SOURCE.name} is missing from this directory")
+    payload = load_watch_list(SOURCE)
     DEST.write_text(json.dumps(payload, separators=(",", ":")) + "\n", encoding="utf-8")
     print(f"wrote {len(payload['repositories'])} repositories to {DEST.name}")
 
